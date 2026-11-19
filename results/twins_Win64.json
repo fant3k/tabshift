@@ -1,0 +1,18 @@
+{
+  "longgap": {
+    "eval_files": 519993,
+    "with_train_twin": 5.769308432998137e-06,
+    "with_train_twin_benign": 1.1538772197713015e-05,
+    "with_train_twin_malicious": 0.0,
+    "twin_with_same_label": 1.0,
+    "train_vectors_with_both_labels": 1
+  },
+  "official": {
+    "eval_files": 119993,
+    "with_train_twin": 1.666763894560516e-05,
+    "with_train_twin_benign": 3.333722267597886e-05,
+    "with_train_twin_malicious": 0.0,
+    "twin_with_same_label": 1.0,
+    "train_vectors_with_both_labels": 1
+  }
+}

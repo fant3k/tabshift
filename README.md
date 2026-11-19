@@ -1,0 +1,65 @@
+# TabShift
+
+**How long does a malware detector keep its false-alarm budget?** On 52 future weeks of Win64 files, LightGBM’s ROC AUC moved from 0.9985 to 0.9958. With the alert threshold held fixed, false alarms rose from **181 to 331 per 10,000 benign files**. Both comparisons use the first and last eight evaluation weeks.
+
+![Win64 weekly false alarms and ROC AUC for LightGBM, averaged over five seeds. Shaded windows mark the first and last eight weeks.](results/report/win64-alerts.png)
+
+[Research report](REPORT.md) · [Error analysis](ERROR_ANALYSIS.md) · [All model comparisons](results/report/results.md)
+
+## What the experiments found
+
+| Question | Evidence |
+|---|---|
+| Does temporal validation select better settings? | With identical training rows, random selection increased future log-loss by **0.00295** for LightGBM and **0.00371** for XGBoost. The direction held in every paired seed. LightGBM ranked first under both selection rules. |
+| Can updating the threshold recover the alert budget? | In an exploratory 43-week replay, updating LightGBM’s threshold with older benign scores reduced false alarms from **288 to 117** per 10,000 benign files. Misses rose from **287 to 566** per 10,000 malicious files. |
+| Does the same model win across cohorts? | Among 607 .NET challenge files, CatBoost detected **51.5%** and XGBoost **26.5%**. Their realised future false-positive rates were **4.8%** and **5.2%**. On the 756-file Win64 challenge cohort, XGBoost led CatBoost by **3.5 percentage points**. |
+
+## Check the numbers on a laptop
+
+From the repository root, run the following with Python 3.10 or later. It reads the published records using the standard library and takes no training time.
+
+```bash
+python3 analysis/review.py
+```
+
+The output includes early and late false alarms and misses for all five models, paired validation differences and the threshold replay. Each replay row contains both class denominators and the history weeks used to update the threshold. [Published weekly counts](results/report/threshold_replay.csv)
+
+## Experiment design
+
+The study uses **64 weekly batches and six file formats**. We compare five models across two families of methods. The tree ensembles are LightGBM, XGBoost and CatBoost. The neural models are MLP and TabM. The 176 primary runs include the validation controls and a LightGBM ablation. Five further runs test two TabM training settings together.
+
+| Protocol | Fit | Select settings | Fix thresholds | Evaluate |
+|---|---|---|---|---|
+| Long gap | Weeks 1–8 | 9–10 | 11–12 | 13–64 |
+| Benchmark test boundary | Weeks 1–44 | 45–48 | 49–52 | 53–64 |
+
+Model selection used the same trial count per model on Win64. Five seeds cover the main Win64 configurations, and three cover each additional format. The report gives realised false-positive rates, paired differences, and uncertainty over weeks or challenge files. Labels are retrospective. Tuning on the other formats and evaluation on an independent collection period remain open.
+
+## Run the full study
+
+```bash
+./reproduce.sh
+```
+
+The training machine ran Ubuntu with an RTX 3060 (12 GB), 32 GB RAM and 12 CPU threads. Allow about 70 GB disk space. Set `TABSHIFT_ROOT` to an absolute data directory, or use the default `work/` alongside the code. The script downloads the features, prepares the six formats, runs the queues and verifies the saved predictions. All 181 archived runs passed those checks. The release script still needs a complete training run on a fresh Linux installation.
+
+With the study dependencies installed, run `python -m unittest discover -s tests -v` for the offline checks. To regenerate the delayed replay from saved predictions, run `python analysis/threshold_replay.py "$TABSHIFT_ROOT"`. To redraw the lead figure, run `python analysis/review.py --figure results/report/win64-alerts.png` with Matplotlib installed.
+
+## Code and data
+
+| Entry point | What to inspect |
+|---|---|
+| [Training and evaluation](run.py) | Time splits, early stopping, calibration and weekly scoring |
+| [Tuning](tune.py) | Optuna search budgets and resumption |
+| [Prediction audit](audit.py) | Run inventory, array integrity and cross-checks against recorded metrics |
+| [Statistical comparisons](summarize.py) | Paired comparisons and four-week block bootstrap |
+| [Threshold replay](analysis/threshold_replay.py) | Time-delayed calibration and weekly confusion counts |
+| [Run records](results/final/) | Per-seed metrics for all six formats |
+
+EMBER2024 supplies static feature records. New downloads pin revision `3d23efef7c0f0b702c5024400cfff4c3744a3832`. The original training run did not capture its download revision. Feature extraction pins the study’s version of `thrember`. [Dataset paper](https://arxiv.org/abs/2506.05074) · [Dataset release](https://huggingface.co/datasets/joyce8/EMBER2024)
+
+The separate higgs-small check uses the authors’ split and experiment directory. The published comparison and two-seed replication are in section 4 of the report. [Reference TabM checkout](https://github.com/yandex-research/tabm/tree/b53fd7cf2d9be2d66b918ca6cf66e0365e4ce11c)
+
+```bash
+python repro_tabm.py --data /path/to/higgs-small --exp /path/to/tabm/paper/exp/tabm/higgs-small --seeds 2 --variants lab,ours,ours_fixed
+```

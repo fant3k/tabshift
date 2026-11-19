@@ -1,0 +1,23 @@
+work/
+.venv/
+__pycache__/
+*.pyc
+logs/
+results/**/preds/
+results/**/*.lock
+results/tuning/*.db
+results/report_*/
+.DS_Store
+results/**/.locks/
+
+# Local preview runs and superseded figures
+results/default/
+results/smoke/
+results/tuned/
+results/figures/
+results/drift_lgbm_train12_seed0.json
+results/lgbm_seed0.json
+
+# Machine-specific scheduling experiments
+queues/ops/*
+!queues/ops/tabm_fix.sh

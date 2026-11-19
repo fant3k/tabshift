@@ -1,0 +1,418 @@
+{
+  "model": "xgb",
+  "split": "longgap",
+  "val_mode": "matched_temporal",
+  "trials": 25,
+  "best_params": {
+    "eta": 0.042261848081039194,
+    "max_depth": 4,
+    "min_child_weight": 1.5091716630722078,
+    "subsample": 0.8377026980605686,
+    "colsample_bytree": 0.9324449389927577,
+    "lambda": 1.0852830931320903,
+    "device": "cpu"
+  },
+  "best_val_logloss": 0.04247119600213362,
+  "log": [
+    {
+      "params": {
+        "eta": 0.1061536077271965,
+        "max_depth": 10,
+        "min_child_weight": 16.051911333587626,
+        "subsample": 0.7724415914984484,
+        "colsample_bytree": 0.5965583595372332,
+        "lambda": 1.9578897201213006,
+        "device": "cpu"
+      },
+      "val_logloss": 0.04520962433876066,
+      "seconds": 116,
+      "fit_info": {
+        "best_iteration": 510
+      }
+    },
+    {
+      "params": {
+        "eta": 0.08216908785704091,
+        "max_depth": 12,
+        "min_child_weight": 84.59126528049376,
+        "subsample": 0.6917207594128889,
+        "colsample_bytree": 0.8542075266578653,
+        "lambda": 1.1423254155608376,
+        "device": "cpu"
+      },
+      "val_logloss": 0.05040616424110455,
+      "seconds": 265,
+      "fit_info": {
+        "best_iteration": 1817
+      }
+    },
+    {
+      "params": {
+        "eta": 0.11095983846308638,
+        "max_depth": 12,
+        "min_child_weight": 1.386986124535732,
+        "subsample": 0.5435646498507704,
+        "colsample_bytree": 0.314152878208228,
+        "lambda": 4.626362841475587,
+        "device": "cpu"
+      },
+      "val_logloss": 0.04778237419333802,
+      "seconds": 99,
+      "fit_info": {
+        "best_iteration": 221
+      }
+    },
+    {
+      "params": {
+        "eta": 0.18000227980835262,
+        "max_depth": 11,
+        "min_child_weight": 90.62263471261952,
+        "subsample": 0.8995792821083618,
+        "colsample_bytree": 0.6230355535770522,
+        "lambda": 3.639639356786391,
+        "device": "cpu"
+      },
+      "val_logloss": 0.050014405693180705,
+      "seconds": 134,
+      "fit_info": {
+        "best_iteration": 862
+      }
+    },
+    {
+      "params": {
+        "eta": 0.0393908797684414,
+        "max_depth": 9,
+        "min_child_weight": 1.9351140885595262,
+        "subsample": 0.972334458524792,
+        "colsample_bytree": 0.6652938252250502,
+        "lambda": 0.6750312521595927,
+        "device": "cpu"
+      },
+      "val_logloss": 0.046083231284173756,
+      "seconds": 166,
+      "fit_info": {
+        "best_iteration": 528
+      }
+    },
+    {
+      "params": {
+        "eta": 0.055166682345762455,
+        "max_depth": 10,
+        "min_child_weight": 8.171478915115864,
+        "subsample": 0.7842169744343243,
+        "colsample_bytree": 0.3131528603054486,
+        "lambda": 1.7189806743319385,
+        "device": "cpu"
+      },
+      "val_logloss": 0.045250110990588635,
+      "seconds": 164,
+      "fit_info": {
+        "best_iteration": 643
+      }
+    },
+    {
+      "params": {
+        "eta": 0.12280526240898489,
+        "max_depth": 9,
+        "min_child_weight": 77.17846862118066,
+        "subsample": 0.8409101495517417,
+        "colsample_bytree": 0.5516555304016502,
+        "lambda": 0.7482796037620797,
+        "device": "cpu"
+      },
+      "val_logloss": 0.048784237186314194,
+      "seconds": 142,
+      "fit_info": {
+        "best_iteration": 871
+      }
+    },
+    {
+      "params": {
+        "eta": 0.14953830396284473,
+        "max_depth": 4,
+        "min_child_weight": 21.554275565447515,
+        "subsample": 0.8353189348090797,
+        "colsample_bytree": 0.4472677927516886,
+        "lambda": 0.18107254066631076,
+        "device": "cpu"
+      },
+      "val_logloss": 0.04599693255994039,
+      "seconds": 92,
+      "fit_info": {
+        "best_iteration": 694
+      }
+    },
+    {
+      "params": {
+        "eta": 0.06202254825168955,
+        "max_depth": 7,
+        "min_child_weight": 13.816356822574793,
+        "subsample": 0.7193007567311602,
+        "colsample_bytree": 0.9918616866414582,
+        "lambda": 0.159988814926315,
+        "device": "cpu"
+      },
+      "val_logloss": 0.04504825359915671,
+      "seconds": 152,
+      "fit_info": {
+        "best_iteration": 806
+      }
+    },
+    {
+      "params": {
+        "eta": 0.04852862774153934,
+        "max_depth": 5,
+        "min_child_weight": 20.240286281332825,
+        "subsample": 0.626645801269891,
+        "colsample_bytree": 0.6264175409994144,
+        "lambda": 0.3082131641442948,
+        "device": "cpu"
+      },
+      "val_logloss": 0.04504865906907136,
+      "seconds": 239,
+      "fit_info": {
+        "best_iteration": 1627
+      }
+    },
+    {
+      "params": {
+        "eta": 0.12038592360928188,
+        "max_depth": 7,
+        "min_child_weight": 14.724479805466228,
+        "subsample": 0.6991703419024962,
+        "colsample_bytree": 0.9662365094379312,
+        "lambda": 0.8518310278864187,
+        "device": "cpu"
+      },
+      "val_logloss": 0.04655469201807693,
+      "seconds": 73,
+      "fit_info": {
+        "best_iteration": 319
+      }
+    },
+    {
+      "params": {
+        "eta": 0.06260372217262246,
+        "max_depth": 5,
+        "min_child_weight": 12.627030350130827,
+        "subsample": 0.7002799871181707,
+        "colsample_bytree": 0.7918041830654685,
+        "lambda": 0.407632447073141,
+        "device": "cpu"
+      },
+      "val_logloss": 0.0445336671747936,
+      "seconds": 143,
+      "fit_info": {
+        "best_iteration": 970
+      }
+    },
+    {
+      "params": {
+        "eta": 0.0584944456434102,
+        "max_depth": 6,
+        "min_child_weight": 9.424497696656816,
+        "subsample": 0.7549840876242742,
+        "colsample_bytree": 0.8485518474370937,
+        "lambda": 0.16344941857490358,
+        "device": "cpu"
+      },
+      "val_logloss": 0.043808280299270086,
+      "seconds": 132,
+      "fit_info": {
+        "best_iteration": 759
+      }
+    },
+    {
+      "params": {
+        "eta": 0.04301727451937268,
+        "max_depth": 5,
+        "min_child_weight": 8.753443898438718,
+        "subsample": 0.7744366674308238,
+        "colsample_bytree": 0.7704013579239485,
+        "lambda": 0.3347591285944021,
+        "device": "cpu"
+      },
+      "val_logloss": 0.0438506530134605,
+      "seconds": 232,
+      "fit_info": {
+        "best_iteration": 1623
+      }
+    },
+    {
+      "params": {
+        "eta": 0.036997536556939194,
+        "max_depth": 5,
+        "min_child_weight": 3.770516271043095,
+        "subsample": 0.837704393597229,
+        "colsample_bytree": 0.8663303262785289,
+        "lambda": 0.30497969702335104,
+        "device": "cpu"
+      },
+      "val_logloss": 0.04292136069212383,
+      "seconds": 239,
+      "fit_info": {
+        "best_iteration": 1565
+      }
+    },
+    {
+      "params": {
+        "eta": 0.04110683962982309,
+        "max_depth": 5,
+        "min_child_weight": 5.708597371141619,
+        "subsample": 0.882834982928706,
+        "colsample_bytree": 0.9133698927259687,
+        "lambda": 0.11674249359553233,
+        "device": "cpu"
+      },
+      "val_logloss": 0.04310159114813759,
+      "seconds": 200,
+      "fit_info": {
+        "best_iteration": 1374
+      }
+    },
+    {
+      "params": {
+        "eta": 0.03182299499626679,
+        "max_depth": 5,
+        "min_child_weight": 3.9099954249341407,
+        "subsample": 0.8354724764648533,
+        "colsample_bytree": 0.8835424695348709,
+        "lambda": 0.17777872614709697,
+        "device": "cpu"
+      },
+      "val_logloss": 0.042625652445506965,
+      "seconds": 283,
+      "fit_info": {
+        "best_iteration": 1878
+      }
+    },
+    {
+      "params": {
+        "eta": 0.042261848081039194,
+        "max_depth": 4,
+        "min_child_weight": 1.5091716630722078,
+        "subsample": 0.8377026980605686,
+        "colsample_bytree": 0.9324449389927577,
+        "lambda": 1.0852830931320903,
+        "device": "cpu"
+      },
+      "val_logloss": 0.04247119600213362,
+      "seconds": 236,
+      "fit_info": {
+        "best_iteration": 1882
+      }
+    },
+    {
+      "params": {
+        "eta": 0.05958835736592102,
+        "max_depth": 6,
+        "min_child_weight": 1.4493896926980765,
+        "subsample": 0.867813417686304,
+        "colsample_bytree": 0.9341597351492391,
+        "lambda": 2.072575935582488,
+        "device": "cpu"
+      },
+      "val_logloss": 0.04391650340553075,
+      "seconds": 123,
+      "fit_info": {
+        "best_iteration": 562
+      }
+    },
+    {
+      "params": {
+        "eta": 0.057493136543308704,
+        "max_depth": 4,
+        "min_child_weight": 2.696356573873501,
+        "subsample": 0.7941164698866805,
+        "colsample_bytree": 0.9592686212845514,
+        "lambda": 0.19647701445502683,
+        "device": "cpu"
+      },
+      "val_logloss": 0.04347476757045945,
+      "seconds": 181,
+      "fit_info": {
+        "best_iteration": 1430
+      }
+    },
+    {
+      "params": {
+        "eta": 0.030918257586359237,
+        "max_depth": 5,
+        "min_child_weight": 1.8421961060392582,
+        "subsample": 0.8183068891567322,
+        "colsample_bytree": 0.98351277147363,
+        "lambda": 7.4883215195270045,
+        "device": "cpu"
+      },
+      "val_logloss": 0.04363213310635916,
+      "seconds": 333,
+      "fit_info": {
+        "best_iteration": 1899
+      }
+    },
+    {
+      "params": {
+        "eta": 0.03777345843747003,
+        "max_depth": 7,
+        "min_child_weight": 3.2375679394424086,
+        "subsample": 0.8116168319673963,
+        "colsample_bytree": 0.9379175524826683,
+        "lambda": 0.32062887803740286,
+        "device": "cpu"
+      },
+      "val_logloss": 0.04395403399482335,
+      "seconds": 163,
+      "fit_info": {
+        "best_iteration": 773
+      }
+    },
+    {
+      "params": {
+        "eta": 0.04914512538169824,
+        "max_depth": 4,
+        "min_child_weight": 2.096763152060585,
+        "subsample": 0.8122265961623167,
+        "colsample_bytree": 0.8131482804395849,
+        "lambda": 0.4774805621761012,
+        "device": "cpu"
+      },
+      "val_logloss": 0.042750823555154416,
+      "seconds": 222,
+      "fit_info": {
+        "best_iteration": 1719
+      }
+    },
+    {
+      "params": {
+        "eta": 0.03949473479591924,
+        "max_depth": 4,
+        "min_child_weight": 3.334547182323889,
+        "subsample": 0.697435836052785,
+        "colsample_bytree": 0.9068713989708939,
+        "lambda": 0.6426576792065025,
+        "device": "cpu"
+      },
+      "val_logloss": 0.043718852692815065,
+      "seconds": 265,
+      "fit_info": {
+        "best_iteration": 2133
+      }
+    },
+    {
+      "params": {
+        "eta": 0.06514180431810893,
+        "max_depth": 5,
+        "min_child_weight": 1.962906354108097,
+        "subsample": 0.7685890912228905,
+        "colsample_bytree": 0.8048287479907188,
+        "lambda": 0.6647505251344589,
+        "device": "cpu"
+      },
+      "val_logloss": 0.04317973741876752,
+      "seconds": 140,
+      "fit_info": {
+        "best_iteration": 886
+      }
+    }
+  ]
+}

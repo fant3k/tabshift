@@ -1,0 +1,17 @@
+# Versions used for every result in this repository (Python 3.14.4, CUDA 13.2, driver 580).
+catboost==1.2.10
+huggingface_hub==2.4.0
+lightgbm==4.7.0
+matplotlib==3.11.2
+numpy==2.5.4
+optuna==5.0.0
+pefile==2024.8.26
+polars==2.1.0
+pyarrow==26.0.1
+scikit-learn==1.9.1
+signify==0.7.1  # thrember does not import with newer signify releases
+tabm==0.0.3
+torch==2.15.0
+xgboost==3.4.1
+# thrember (EMBER2024 feature extractor) is installed from its repository by reproduce.sh,
+# pinned to commit 0ef753e81d98bf209f71b03cd331dfc190b5b54d.

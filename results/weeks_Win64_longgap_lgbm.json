@@ -1,0 +1,1517 @@
+{
+  "model": "lgbm",
+  "dataset": "Win64",
+  "split": "longgap",
+  "seeds": 5,
+  "median_weekly_tpr": 0.8925000000000001,
+  "weeks": [
+    {
+      "week": 13,
+      "gap_weeks": 1,
+      "tpr": 0.938,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 95,
+          "share_of_missed": 0.3064516129032258,
+          "family_size_this_week": 534,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 33,
+          "share_of_missed": 0.1064516129032258,
+          "family_size_this_week": 304,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "cobaltstrike",
+          "missed": 10,
+          "share_of_missed": 0.03225806451612903,
+          "family_size_this_week": 54,
+          "seen_in_training": 638
+        }
+      ]
+    },
+    {
+      "week": 14,
+      "gap_weeks": 2,
+      "tpr": 0.9284,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 116,
+          "share_of_missed": 0.3240223463687151,
+          "family_size_this_week": 782,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 39,
+          "share_of_missed": 0.10893854748603352,
+          "family_size_this_week": 359,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "scarletflash",
+          "missed": 15,
+          "share_of_missed": 0.04189944134078212,
+          "family_size_this_week": 64,
+          "seen_in_training": 677
+        }
+      ]
+    },
+    {
+      "week": 15,
+      "gap_weeks": 3,
+      "tpr": 0.929,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 127,
+          "share_of_missed": 0.35774647887323946,
+          "family_size_this_week": 775,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 34,
+          "share_of_missed": 0.09577464788732394,
+          "family_size_this_week": 315,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "expiro",
+          "missed": 20,
+          "share_of_missed": 0.056338028169014086,
+          "family_size_this_week": 1606,
+          "seen_in_training": 6778
+        }
+      ]
+    },
+    {
+      "week": 16,
+      "gap_weeks": 4,
+      "tpr": 0.9384,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 108,
+          "share_of_missed": 0.35064935064935066,
+          "family_size_this_week": 676,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 40,
+          "share_of_missed": 0.12987012987012986,
+          "family_size_this_week": 247,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "cobaltstrike",
+          "missed": 12,
+          "share_of_missed": 0.03896103896103896,
+          "family_size_this_week": 59,
+          "seen_in_training": 638
+        }
+      ]
+    },
+    {
+      "week": 17,
+      "gap_weeks": 5,
+      "tpr": 0.9096,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 104,
+          "share_of_missed": 0.23008849557522124,
+          "family_size_this_week": 611,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 79,
+          "share_of_missed": 0.1747787610619469,
+          "family_size_this_week": 344,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "dorshel",
+          "missed": 34,
+          "share_of_missed": 0.0752212389380531,
+          "family_size_this_week": 37,
+          "seen_in_training": 42
+        }
+      ]
+    },
+    {
+      "week": 18,
+      "gap_weeks": 6,
+      "tpr": 0.933,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 104,
+          "share_of_missed": 0.31044776119402984,
+          "family_size_this_week": 593,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 43,
+          "share_of_missed": 0.12835820895522387,
+          "family_size_this_week": 307,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "khalesi",
+          "missed": 8,
+          "share_of_missed": 0.023880597014925373,
+          "family_size_this_week": 32,
+          "seen_in_training": 197
+        }
+      ]
+    },
+    {
+      "week": 19,
+      "gap_weeks": 7,
+      "tpr": 0.9254,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 124,
+          "share_of_missed": 0.3324396782841823,
+          "family_size_this_week": 682,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 59,
+          "share_of_missed": 0.1581769436997319,
+          "family_size_this_week": 401,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "bedep",
+          "missed": 15,
+          "share_of_missed": 0.040214477211796246,
+          "family_size_this_week": 58,
+          "seen_in_training": 984
+        }
+      ]
+    },
+    {
+      "week": 20,
+      "gap_weeks": 8,
+      "tpr": 0.93,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 101,
+          "share_of_missed": 0.2885714285714286,
+          "family_size_this_week": 760,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 43,
+          "share_of_missed": 0.12285714285714286,
+          "family_size_this_week": 407,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "disco",
+          "missed": 17,
+          "share_of_missed": 0.04857142857142857,
+          "family_size_this_week": 48,
+          "seen_in_training": 267
+        }
+      ]
+    },
+    {
+      "week": 21,
+      "gap_weeks": 9,
+      "tpr": 0.8958,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 183,
+          "share_of_missed": 0.3512476007677543,
+          "family_size_this_week": 1005,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 65,
+          "share_of_missed": 0.12476007677543186,
+          "family_size_this_week": 722,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "expiro",
+          "missed": 20,
+          "share_of_missed": 0.03838771593090211,
+          "family_size_this_week": 914,
+          "seen_in_training": 6778
+        }
+      ]
+    },
+    {
+      "week": 22,
+      "gap_weeks": 10,
+      "tpr": 0.8966,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 184,
+          "share_of_missed": 0.35589941972920697,
+          "family_size_this_week": 1117,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 64,
+          "share_of_missed": 0.12379110251450677,
+          "family_size_this_week": 600,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "cobaltstrike",
+          "missed": 10,
+          "share_of_missed": 0.019342359767891684,
+          "family_size_this_week": 52,
+          "seen_in_training": 638
+        }
+      ]
+    },
+    {
+      "week": 23,
+      "gap_weeks": 11,
+      "tpr": 0.875,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 220,
+          "share_of_missed": 0.352,
+          "family_size_this_week": 1109,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 72,
+          "share_of_missed": 0.1152,
+          "family_size_this_week": 361,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "autorunner",
+          "missed": 16,
+          "share_of_missed": 0.0256,
+          "family_size_this_week": 17,
+          "seen_in_training": 41
+        }
+      ]
+    },
+    {
+      "week": 24,
+      "gap_weeks": 12,
+      "tpr": 0.8762,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 268,
+          "share_of_missed": 0.43295638126009695,
+          "family_size_this_week": 1165,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 42,
+          "share_of_missed": 0.06785137318255251,
+          "family_size_this_week": 304,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "cobaltstrike",
+          "missed": 17,
+          "share_of_missed": 0.027463651050080775,
+          "family_size_this_week": 78,
+          "seen_in_training": 638
+        }
+      ]
+    },
+    {
+      "week": 25,
+      "gap_weeks": 13,
+      "tpr": 0.8778,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 251,
+          "share_of_missed": 0.41080196399345337,
+          "family_size_this_week": 1035,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 56,
+          "share_of_missed": 0.09165302782324058,
+          "family_size_this_week": 370,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "expiro",
+          "missed": 15,
+          "share_of_missed": 0.024549918166939442,
+          "family_size_this_week": 275,
+          "seen_in_training": 6778
+        }
+      ]
+    },
+    {
+      "week": 26,
+      "gap_weeks": 14,
+      "tpr": 0.87,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 249,
+          "share_of_missed": 0.3830769230769231,
+          "family_size_this_week": 1067,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 79,
+          "share_of_missed": 0.12153846153846154,
+          "family_size_this_week": 542,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "cobaltstrike",
+          "missed": 20,
+          "share_of_missed": 0.03076923076923077,
+          "family_size_this_week": 71,
+          "seen_in_training": 638
+        }
+      ]
+    },
+    {
+      "week": 27,
+      "gap_weeks": 15,
+      "tpr": 0.8714,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 232,
+          "share_of_missed": 0.3608087091757387,
+          "family_size_this_week": 1068,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 67,
+          "share_of_missed": 0.104199066874028,
+          "family_size_this_week": 447,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "fakecert",
+          "missed": 20,
+          "share_of_missed": 0.03110419906687403,
+          "family_size_this_week": 21,
+          "seen_in_training": 26
+        }
+      ]
+    },
+    {
+      "week": 28,
+      "gap_weeks": 16,
+      "tpr": 0.8866,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 221,
+          "share_of_missed": 0.3897707231040564,
+          "family_size_this_week": 1052,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 71,
+          "share_of_missed": 0.12522045855379188,
+          "family_size_this_week": 347,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "cobaltstrike",
+          "missed": 15,
+          "share_of_missed": 0.026455026455026454,
+          "family_size_this_week": 56,
+          "seen_in_training": 638
+        }
+      ]
+    },
+    {
+      "week": 29,
+      "gap_weeks": 17,
+      "tpr": 0.8834,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 196,
+          "share_of_missed": 0.3361921097770154,
+          "family_size_this_week": 1021,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 58,
+          "share_of_missed": 0.09948542024013722,
+          "family_size_this_week": 409,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "cobaltstrike",
+          "missed": 18,
+          "share_of_missed": 0.030874785591766724,
+          "family_size_this_week": 73,
+          "seen_in_training": 638
+        }
+      ]
+    },
+    {
+      "week": 30,
+      "gap_weeks": 18,
+      "tpr": 0.8954,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 192,
+          "share_of_missed": 0.367112810707457,
+          "family_size_this_week": 1006,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 48,
+          "share_of_missed": 0.09177820267686425,
+          "family_size_this_week": 253,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "bedep",
+          "missed": 12,
+          "share_of_missed": 0.022944550669216062,
+          "family_size_this_week": 56,
+          "seen_in_training": 984
+        }
+      ]
+    },
+    {
+      "week": 31,
+      "gap_weeks": 19,
+      "tpr": 0.881,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 244,
+          "share_of_missed": 0.41008403361344536,
+          "family_size_this_week": 1358,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 35,
+          "share_of_missed": 0.058823529411764705,
+          "family_size_this_week": 205,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "zenpack",
+          "missed": 12,
+          "share_of_missed": 0.020168067226890758,
+          "family_size_this_week": 12,
+          "seen_in_training": 2
+        }
+      ]
+    },
+    {
+      "week": 32,
+      "gap_weeks": 20,
+      "tpr": 0.895,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 186,
+          "share_of_missed": 0.35428571428571426,
+          "family_size_this_week": 1303,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 28,
+          "share_of_missed": 0.05333333333333334,
+          "family_size_this_week": 280,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "cobaltstrike",
+          "missed": 19,
+          "share_of_missed": 0.03619047619047619,
+          "family_size_this_week": 68,
+          "seen_in_training": 638
+        }
+      ]
+    },
+    {
+      "week": 33,
+      "gap_weeks": 21,
+      "tpr": 0.889,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 184,
+          "share_of_missed": 0.33153153153153153,
+          "family_size_this_week": 1191,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 38,
+          "share_of_missed": 0.06846846846846846,
+          "family_size_this_week": 307,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "cobaltstrike",
+          "missed": 20,
+          "share_of_missed": 0.036036036036036036,
+          "family_size_this_week": 72,
+          "seen_in_training": 638
+        }
+      ]
+    },
+    {
+      "week": 34,
+      "gap_weeks": 22,
+      "tpr": 0.8938,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 204,
+          "share_of_missed": 0.384180790960452,
+          "family_size_this_week": 1166,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 35,
+          "share_of_missed": 0.06591337099811675,
+          "family_size_this_week": 357,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "cobaltstrike",
+          "missed": 26,
+          "share_of_missed": 0.04896421845574388,
+          "family_size_this_week": 85,
+          "seen_in_training": 638
+        }
+      ]
+    },
+    {
+      "week": 35,
+      "gap_weeks": 23,
+      "tpr": 0.8948,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 204,
+          "share_of_missed": 0.38783269961977185,
+          "family_size_this_week": 1262,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 56,
+          "share_of_missed": 0.10646387832699619,
+          "family_size_this_week": 415,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "lotok",
+          "missed": 14,
+          "share_of_missed": 0.026615969581749048,
+          "family_size_this_week": 16,
+          "seen_in_training": 79
+        }
+      ]
+    },
+    {
+      "week": 36,
+      "gap_weeks": 24,
+      "tpr": 0.918,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 158,
+          "share_of_missed": 0.3853658536585366,
+          "family_size_this_week": 1166,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 46,
+          "share_of_missed": 0.11219512195121951,
+          "family_size_this_week": 585,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "convagent",
+          "missed": 15,
+          "share_of_missed": 0.036585365853658534,
+          "family_size_this_week": 34,
+          "seen_in_training": 259
+        }
+      ]
+    },
+    {
+      "week": 37,
+      "gap_weeks": 25,
+      "tpr": 0.9292,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 114,
+          "share_of_missed": 0.3220338983050847,
+          "family_size_this_week": 738,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 49,
+          "share_of_missed": 0.1384180790960452,
+          "family_size_this_week": 639,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "cobaltstrike",
+          "missed": 12,
+          "share_of_missed": 0.03389830508474576,
+          "family_size_this_week": 78,
+          "seen_in_training": 638
+        }
+      ]
+    },
+    {
+      "week": 38,
+      "gap_weeks": 26,
+      "tpr": 0.8844,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 197,
+          "share_of_missed": 0.3408304498269896,
+          "family_size_this_week": 1340,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 66,
+          "share_of_missed": 0.11418685121107267,
+          "family_size_this_week": 630,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "cobaltstrike",
+          "missed": 15,
+          "share_of_missed": 0.025951557093425604,
+          "family_size_this_week": 49,
+          "seen_in_training": 638
+        }
+      ]
+    },
+    {
+      "week": 39,
+      "gap_weeks": 27,
+      "tpr": 0.8906,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 192,
+          "share_of_missed": 0.3510054844606947,
+          "family_size_this_week": 1152,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 69,
+          "share_of_missed": 0.12614259597806216,
+          "family_size_this_week": 468,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "silverfox",
+          "missed": 12,
+          "share_of_missed": 0.021937842778793418,
+          "family_size_this_week": 13,
+          "seen_in_training": 3
+        }
+      ]
+    },
+    {
+      "week": 40,
+      "gap_weeks": 28,
+      "tpr": 0.875,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 211,
+          "share_of_missed": 0.3376,
+          "family_size_this_week": 1267,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 62,
+          "share_of_missed": 0.0992,
+          "family_size_this_week": 448,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "ulise",
+          "missed": 20,
+          "share_of_missed": 0.032,
+          "family_size_this_week": 28,
+          "seen_in_training": 161
+        }
+      ]
+    },
+    {
+      "week": 41,
+      "gap_weeks": 29,
+      "tpr": 0.8912,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 199,
+          "share_of_missed": 0.36580882352941174,
+          "family_size_this_week": 1112,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 61,
+          "share_of_missed": 0.11213235294117647,
+          "family_size_this_week": 411,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "nuitka",
+          "missed": 16,
+          "share_of_missed": 0.029411764705882353,
+          "family_size_this_week": 22,
+          "seen_in_training": 220
+        }
+      ]
+    },
+    {
+      "week": 42,
+      "gap_weeks": 30,
+      "tpr": 0.9028,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 192,
+          "share_of_missed": 0.3950617283950617,
+          "family_size_this_week": 1102,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 50,
+          "share_of_missed": 0.102880658436214,
+          "family_size_this_week": 431,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "fakecert",
+          "missed": 17,
+          "share_of_missed": 0.03497942386831276,
+          "family_size_this_week": 18,
+          "seen_in_training": 26
+        }
+      ]
+    },
+    {
+      "week": 43,
+      "gap_weeks": 31,
+      "tpr": 0.905,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 184,
+          "share_of_missed": 0.3873684210526316,
+          "family_size_this_week": 1174,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 60,
+          "share_of_missed": 0.12631578947368421,
+          "family_size_this_week": 347,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "nuitka",
+          "missed": 14,
+          "share_of_missed": 0.029473684210526315,
+          "family_size_this_week": 34,
+          "seen_in_training": 220
+        }
+      ]
+    },
+    {
+      "week": 44,
+      "gap_weeks": 32,
+      "tpr": 0.9012,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 168,
+          "share_of_missed": 0.340080971659919,
+          "family_size_this_week": 1049,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 55,
+          "share_of_missed": 0.11133603238866396,
+          "family_size_this_week": 332,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "cobaltstrike",
+          "missed": 18,
+          "share_of_missed": 0.03643724696356275,
+          "family_size_this_week": 68,
+          "seen_in_training": 638
+        }
+      ]
+    },
+    {
+      "week": 45,
+      "gap_weeks": 33,
+      "tpr": 0.9088,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 167,
+          "share_of_missed": 0.36622807017543857,
+          "family_size_this_week": 996,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 54,
+          "share_of_missed": 0.11842105263157894,
+          "family_size_this_week": 290,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "cobaltstrike",
+          "missed": 11,
+          "share_of_missed": 0.02412280701754386,
+          "family_size_this_week": 29,
+          "seen_in_training": 638
+        }
+      ]
+    },
+    {
+      "week": 46,
+      "gap_weeks": 34,
+      "tpr": 0.8662,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 206,
+          "share_of_missed": 0.30792227204783257,
+          "family_size_this_week": 1387,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "zeus",
+          "missed": 122,
+          "share_of_missed": 0.18236173393124067,
+          "family_size_this_week": 145,
+          "seen_in_training": 21
+        },
+        {
+          "family": "wacatac",
+          "missed": 58,
+          "share_of_missed": 0.08669656203288491,
+          "family_size_this_week": 359,
+          "seen_in_training": 4469
+        }
+      ]
+    },
+    {
+      "week": 47,
+      "gap_weeks": 35,
+      "tpr": 0.8524,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 263,
+          "share_of_missed": 0.35636856368563685,
+          "family_size_this_week": 1535,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 65,
+          "share_of_missed": 0.08807588075880758,
+          "family_size_this_week": 496,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "zeus",
+          "missed": 55,
+          "share_of_missed": 0.07452574525745258,
+          "family_size_this_week": 65,
+          "seen_in_training": 21
+        }
+      ]
+    },
+    {
+      "week": 48,
+      "gap_weeks": 36,
+      "tpr": 0.8516,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 247,
+          "share_of_missed": 0.3328840970350404,
+          "family_size_this_week": 1468,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "zeus",
+          "missed": 83,
+          "share_of_missed": 0.11185983827493262,
+          "family_size_this_week": 108,
+          "seen_in_training": 21
+        },
+        {
+          "family": "wacatac",
+          "missed": 74,
+          "share_of_missed": 0.09973045822102426,
+          "family_size_this_week": 483,
+          "seen_in_training": 4469
+        }
+      ]
+    },
+    {
+      "week": 49,
+      "gap_weeks": 37,
+      "tpr": 0.8408,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 238,
+          "share_of_missed": 0.2989949748743719,
+          "family_size_this_week": 1383,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "zeus",
+          "missed": 170,
+          "share_of_missed": 0.2135678391959799,
+          "family_size_this_week": 244,
+          "seen_in_training": 21
+        },
+        {
+          "family": "wacatac",
+          "missed": 92,
+          "share_of_missed": 0.11557788944723618,
+          "family_size_this_week": 473,
+          "seen_in_training": 4469
+        }
+      ]
+    },
+    {
+      "week": 50,
+      "gap_weeks": 38,
+      "tpr": 0.8576,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 242,
+          "share_of_missed": 0.3398876404494382,
+          "family_size_this_week": 1360,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 88,
+          "share_of_missed": 0.12359550561797752,
+          "family_size_this_week": 598,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "zeus",
+          "missed": 75,
+          "share_of_missed": 0.10533707865168539,
+          "family_size_this_week": 240,
+          "seen_in_training": 21
+        }
+      ]
+    },
+    {
+      "week": 51,
+      "gap_weeks": 39,
+      "tpr": 0.9006,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 183,
+          "share_of_missed": 0.3682092555331992,
+          "family_size_this_week": 1036,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 46,
+          "share_of_missed": 0.0925553319919517,
+          "family_size_this_week": 361,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "zeus",
+          "missed": 38,
+          "share_of_missed": 0.07645875251509054,
+          "family_size_this_week": 134,
+          "seen_in_training": 21
+        }
+      ]
+    },
+    {
+      "week": 52,
+      "gap_weeks": 40,
+      "tpr": 0.8512,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 307,
+          "share_of_missed": 0.41263440860215056,
+          "family_size_this_week": 1382,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 81,
+          "share_of_missed": 0.10887096774193548,
+          "family_size_this_week": 585,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "zeus",
+          "missed": 26,
+          "share_of_missed": 0.03494623655913978,
+          "family_size_this_week": 62,
+          "seen_in_training": 21
+        }
+      ]
+    },
+    {
+      "week": 53,
+      "gap_weeks": 41,
+      "tpr": 0.8732,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 196,
+          "share_of_missed": 0.30914826498422715,
+          "family_size_this_week": 1284,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 88,
+          "share_of_missed": 0.138801261829653,
+          "family_size_this_week": 578,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "zeus",
+          "missed": 32,
+          "share_of_missed": 0.050473186119873815,
+          "family_size_this_week": 53,
+          "seen_in_training": 21
+        }
+      ]
+    },
+    {
+      "week": 54,
+      "gap_weeks": 42,
+      "tpr": 0.8368,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 213,
+          "share_of_missed": 0.2610294117647059,
+          "family_size_this_week": 1345,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 102,
+          "share_of_missed": 0.125,
+          "family_size_this_week": 601,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "zeus",
+          "missed": 73,
+          "share_of_missed": 0.08946078431372549,
+          "family_size_this_week": 139,
+          "seen_in_training": 21
+        }
+      ]
+    },
+    {
+      "week": 55,
+      "gap_weeks": 43,
+      "tpr": 0.8458,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 228,
+          "share_of_missed": 0.29571984435797666,
+          "family_size_this_week": 1473,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "zeus",
+          "missed": 88,
+          "share_of_missed": 0.11413748378728923,
+          "family_size_this_week": 114,
+          "seen_in_training": 21
+        },
+        {
+          "family": "wacatac",
+          "missed": 77,
+          "share_of_missed": 0.09987029831387809,
+          "family_size_this_week": 539,
+          "seen_in_training": 4469
+        }
+      ]
+    },
+    {
+      "week": 56,
+      "gap_weeks": 44,
+      "tpr": 0.8582,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 260,
+          "share_of_missed": 0.36671368124118475,
+          "family_size_this_week": 1333,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 72,
+          "share_of_missed": 0.10155148095909731,
+          "family_size_this_week": 665,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "zeus",
+          "missed": 34,
+          "share_of_missed": 0.047954866008462625,
+          "family_size_this_week": 47,
+          "seen_in_training": 21
+        }
+      ]
+    },
+    {
+      "week": 57,
+      "gap_weeks": 45,
+      "tpr": 0.8892,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 213,
+          "share_of_missed": 0.3844765342960289,
+          "family_size_this_week": 1313,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 59,
+          "share_of_missed": 0.10649819494584838,
+          "family_size_this_week": 426,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "zeus",
+          "missed": 14,
+          "share_of_missed": 0.02527075812274368,
+          "family_size_this_week": 24,
+          "seen_in_training": 21
+        }
+      ]
+    },
+    {
+      "week": 58,
+      "gap_weeks": 46,
+      "tpr": 0.9054,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 146,
+          "share_of_missed": 0.3086680761099366,
+          "family_size_this_week": 768,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 50,
+          "share_of_missed": 0.10570824524312897,
+          "family_size_this_week": 339,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "zeus",
+          "missed": 22,
+          "share_of_missed": 0.046511627906976744,
+          "family_size_this_week": 30,
+          "seen_in_training": 21
+        }
+      ]
+    },
+    {
+      "week": 59,
+      "gap_weeks": 47,
+      "tpr": 0.8978,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 123,
+          "share_of_missed": 0.24070450097847357,
+          "family_size_this_week": 878,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 85,
+          "share_of_missed": 0.16634050880626222,
+          "family_size_this_week": 1007,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "lotok",
+          "missed": 17,
+          "share_of_missed": 0.033268101761252444,
+          "family_size_this_week": 19,
+          "seen_in_training": 79
+        }
+      ]
+    },
+    {
+      "week": 60,
+      "gap_weeks": 48,
+      "tpr": 0.8766,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 192,
+          "share_of_missed": 0.31118314424635335,
+          "family_size_this_week": 989,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 94,
+          "share_of_missed": 0.15235008103727715,
+          "family_size_this_week": 967,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "emotet",
+          "missed": 40,
+          "share_of_missed": 0.06482982171799027,
+          "family_size_this_week": 45,
+          "seen_in_training": 51
+        }
+      ]
+    },
+    {
+      "week": 61,
+      "gap_weeks": 49,
+      "tpr": 0.9236,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 123,
+          "share_of_missed": 0.3219895287958115,
+          "family_size_this_week": 670,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 23,
+          "share_of_missed": 0.060209424083769635,
+          "family_size_this_week": 1042,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "nuitka",
+          "missed": 13,
+          "share_of_missed": 0.034031413612565446,
+          "family_size_this_week": 34,
+          "seen_in_training": 220
+        }
+      ]
+    },
+    {
+      "week": 62,
+      "gap_weeks": 50,
+      "tpr": 0.9248,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 119,
+          "share_of_missed": 0.31648936170212766,
+          "family_size_this_week": 746,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 44,
+          "share_of_missed": 0.11702127659574468,
+          "family_size_this_week": 1151,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "nuitka",
+          "missed": 12,
+          "share_of_missed": 0.031914893617021274,
+          "family_size_this_week": 28,
+          "seen_in_training": 220
+        }
+      ]
+    },
+    {
+      "week": 63,
+      "gap_weeks": 51,
+      "tpr": 0.907,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 158,
+          "share_of_missed": 0.33978494623655914,
+          "family_size_this_week": 877,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 46,
+          "share_of_missed": 0.0989247311827957,
+          "family_size_this_week": 1038,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "nuitka",
+          "missed": 20,
+          "share_of_missed": 0.043010752688172046,
+          "family_size_this_week": 44,
+          "seen_in_training": 220
+        }
+      ]
+    },
+    {
+      "week": 64,
+      "gap_weeks": 52,
+      "tpr": 0.8766,
+      "n_malicious": 5000,
+      "top_missed_families": [
+        {
+          "family": "(none)",
+          "missed": 168,
+          "share_of_missed": 0.27228525121555913,
+          "family_size_this_week": 1053,
+          "seen_in_training": 6884
+        },
+        {
+          "family": "wacatac",
+          "missed": 91,
+          "share_of_missed": 0.14748784440842788,
+          "family_size_this_week": 953,
+          "seen_in_training": 4469
+        },
+        {
+          "family": "nuitka",
+          "missed": 23,
+          "share_of_missed": 0.03727714748784441,
+          "family_size_this_week": 64,
+          "seen_in_training": 220
+        }
+      ]
+    }
+  ]
+}
