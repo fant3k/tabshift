@@ -11,6 +11,7 @@
 | Question | Evidence |
 |---|---|
 | Does temporal validation select better settings? | With identical training rows, random selection increased future log-loss by **0.00295** for LightGBM and **0.00371** for XGBoost. The direction held in every paired seed. LightGBM ranked first under both selection rules. |
+| Does the validation result hold on a second date? | Temporal validation still improved future log-loss for LightGBM (+0.00108 random minus temporal). XGBoost reversed direction (−0.00275). Both dates use nonoverlapping 20-week evaluation windows. [Two-date results](REPORT.md#57-matched-validation-at-two-training-dates) |
 | Can updating the threshold recover the alert budget? | In an exploratory 43-week replay, updating LightGBM’s threshold with older benign scores reduced false alarms from **288 to 117** per 10,000 benign files. Misses rose from **287 to 566** per 10,000 malicious files. |
 | Does the same model win across cohorts? | Among 607 .NET challenge files, CatBoost detected **51.5%** and XGBoost **26.5%**. Their realised future false-positive rates were **4.8%** and **5.2%**. On the 756-file Win64 challenge cohort, XGBoost led CatBoost by **3.5 percentage points**. |
 
@@ -44,6 +45,19 @@ Model selection used the same trial count per model on Win64. Five seeds cover t
 The training machine ran Ubuntu with an RTX 3060 (12 GB), 32 GB RAM and 12 CPU threads. Allow about 70 GB disk space. Set `TABSHIFT_ROOT` to an absolute data directory, or use the default `work/` alongside the code. The script downloads the features, prepares the six formats, runs the queues and verifies the saved predictions. All 181 archived runs passed those checks. The release script still needs a complete training run on a fresh Linux installation.
 
 With the study dependencies installed, run `python -m unittest discover -s tests -v` for the offline checks. To regenerate the delayed replay from saved predictions, run `python analysis/threshold_replay.py "$TABSHIFT_ROOT"`. To redraw the lead figure, run `python analysis/review.py --figure results/report/win64-alerts.png` with Matplotlib installed.
+
+### Repeat the two-date comparison
+
+With the main study data and results available, set `TABSHIFT_ROOT` to the study data directory and run:
+
+```bash
+bash queues/second_origin.sh lgbm
+bash queues/second_origin.sh xgb
+python audit.py --second-origin
+python analysis/second_origin.py --predictions-root "$TABSHIFT_ROOT" --csv comparison.csv
+```
+
+The two model queues can run concurrently. The export uses the archived first-origin LightGBM runs and 30 additional runs. To recompute the table from the released weekly aggregates, run `python analysis/second_origin.py` with NumPy installed.
 
 ## Code and data
 

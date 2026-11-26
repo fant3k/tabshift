@@ -202,6 +202,19 @@ The primary measure is random-minus-temporal test log-loss, averaged equally acr
 
 The two evaluation windows contain disjoint files. The second window was part of the original study’s longer evaluation horizon, and both windows come from one benchmark. The comparison tests sensitivity to the training date within EMBER2024.
 
+The two-date comparison uses 30 new runs and 10 archived LightGBM runs. The table reports random minus temporal for all differences. The 95% intervals are conditional on the observed training runs.
+
+| Training origin | Model | Temporal log-loss | Random log-loss | Random − temporal (95% interval) | Seeds with temporal advantage | Δ TPR (pp) | Δ FPR (pp) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 1 | LightGBM | 0.06988 | 0.07199 | +0.00210 [+0.00065, +0.00352] | 5/5 | -0.31 | +0.03 |
+| 1 | XGBoost | 0.06987 | 0.07260 | +0.00272 [+0.00138, +0.00400] | 5/5 | -0.61 | +0.05 |
+| 2 | LightGBM | 0.06851 | 0.06959 | +0.00108 [+0.00085, +0.00156] | 4/5 | +0.32 | -0.03 |
+| 2 | XGBoost | 0.07334 | 0.07060 | -0.00275 [-0.00388, -0.00220] | 0/5 | -0.22 | -0.11 |
+
+LightGBM retained its temporal-validation advantage on the second date, with a smaller mean difference (+0.00108 versus +0.00210). XGBoost reversed direction on the same GPU backend. Temporal selection led by 0.00272 on the first date, and random selection led by 0.00275 on the second. The direction was consistent across all five XGBoost seeds within each date. The validation preference therefore depends on the model and training date in this benchmark. Small changes in detection and false alarms show why selection on log-loss and selection for a specific alert threshold can lead to different decisions.
+
+The table can be regenerated from 800 released seed-week aggregates using `python analysis/second_origin.py` with NumPy installed. The export from predictions also verifies tuning budgets, run identities and aligned evaluation weeks. [Weekly aggregates](results/report/second_origin_weeks.csv)
+
 ### 5.8 Ablation: categorical handling in LightGBM
 
 In the long-gap comparison the estimated difference in challenge detection (numeric minus native) is −2.0 percentage points [−3.3, −0.8]. On the official split the estimate is −0.5 [−2.4, +1.5]. The intervals resample files after averaging five native runs and three numeric runs.
@@ -222,7 +235,7 @@ The separate error analysis gives false alerts and misses at the same operating 
 
 * This is a retrospective study. A benign EMBER2024 label requires a rescan at least 30 days after first submission. Some calibration labels would still have been unavailable on the first evaluation date. The experiment measures temporal drift under retrospective labels. [EMBER2024 labelling methodology](https://arxiv.org/html/2506.05074v1#S2.SS4)
 
-* One benchmark and 15 months of data. A new evaluation period with a second training origin would test whether the observed drift recurs.
+* One benchmark and 15 months of data. The two-date validation comparison uses two disjoint evaluation windows within the original dataset. A new collection period would test whether these patterns generalise.
 * Features are fixed by the benchmark's extractor; models that read raw bytes are out of scope.
 * The benchmark uses roughly balanced weeks. Precision in deployment depends on prevalence and on the mix of files within each class.
 * Hyperparameters were tuned on Win64 and reused for other file types.
