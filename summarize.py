@@ -52,8 +52,8 @@ def evasive_detection(runs: list, thr_key: str) -> np.ndarray:
     rows = []
     for r in runs:
         p = r["preds"]
-        lo = r["weeks"][0]["week"]
-        own = (p["challenge_type"] == r["dataset"]) & (p["challenge_week"] >= lo)
+        lo, hi = r["weeks"][0]["week"], r["weeks"][-1]["week"]
+        own = (p["challenge_type"] == r["dataset"]) & (p["challenge_week"] >= lo) & (p["challenge_week"] <= hi)
         rows.append(p["challenge_score"][own] >= r["thresholds"][thr_key])
     return np.mean(rows, axis=0)
 

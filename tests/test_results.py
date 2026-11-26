@@ -66,6 +66,16 @@ class RunChecks(unittest.TestCase):
         self.assertLess(fit_t[0].max(), val_t[0].min())
         self.assertEqual(np.intersect1d(fit_r[0], val_r[0]).size, 0)
 
+    def test_origin_window_caps_evaluation_and_same_type_challenge(self):
+        data = TinyWeeks()
+        data.challenge = np.array([[.98], [.98], [.10], [.98]])
+        data.challenge_type = np.array(["Win64", "PDF", "Win64", "Win64"])
+        data.challenge_week = np.array([12, 13, 32, 33])
+        record, arrays = run.evaluate(lambda x: x[:, 0], data, run.SPLITS["origin1"])
+        self.assertEqual(np.unique(arrays["eval_week"]).tolist(), list(range(13, 33)))
+        self.assertEqual(record["challenge"]["n"], 1)
+        self.assertEqual(record["challenge"]["tpr@1%"], 0)
+
     def test_resume_and_parameter_conflict(self):
         self.run_local()
         self.run_local()

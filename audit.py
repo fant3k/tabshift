@@ -12,6 +12,8 @@ from zlib import error as DecompressionError
 
 import numpy as np
 
+from protocols import SPLITS
+
 ROOT = Path(os.environ.get("TABSHIFT_ROOT", "/data/tabshift"))
 MODELS = ["lgbm", "xgb", "catboost", "mlp", "tabm"]
 TYPES = ["Win32", "Dot_Net", "APK", "ELF", "PDF"]
@@ -56,9 +58,9 @@ def validate(metadata, predictions, dataset, model, split, mode, seed):
         require(math.isfinite(r[key]) and r[key] >= 0, f"invalid {key}")
     for key in ("val_auc", "calib_auc", "eval_auc"):
         rate(r[key])
-    lo = 13 if split == "longgap" else 53
+    lo, hi = SPLITS[split]["eval"]
     weeks = r["weeks"]
-    require([w["week"] for w in weeks] == list(range(lo, 65)), "incorrect evaluation weeks")
+    require([w["week"] for w in weeks] == list(range(lo, hi + 1)), "incorrect evaluation weeks")
     for key in RATES:
         values = [w[key] for w in weeks]
         for value in values:
@@ -79,14 +81,14 @@ def validate(metadata, predictions, dataset, model, split, mode, seed):
         require(clean.size == r["n_calib_benign"], "incorrect calibration count")
 
         ew, cw, ct = z["eval_week"], z["challenge_week"], z["challenge_type"]
-        require(ew.shape == y.shape and ew.dtype.kind in "iu" and np.all((ew >= lo) & (ew <= 64)),
+        require(ew.shape == y.shape and ew.dtype.kind in "iu" and np.all((ew >= lo) & (ew <= hi)),
                 "invalid evaluation week index")
-        counts = np.bincount(ew.astype(int), minlength=65)[lo:]
+        counts = np.bincount(ew.astype(int), minlength=hi + 1)[lo:]
         require(np.array_equal(counts, [w["n"] for w in weeks]) and np.all(counts > 0),
                 "incorrect weekly row counts")
         require(cw.shape == ct.shape == scores["challenge"].shape and cw.dtype.kind in "iu"
                 and ct.dtype.kind == "U" and np.all((cw >= 0) & (cw <= 64)), "invalid challenge index")
-        own = (ct == dataset) & (cw >= lo)
+        own = (ct == dataset) & (cw >= lo) & (cw <= hi)
         require(own.sum() == r["challenge"]["n"], "incorrect challenge count")
         for label, q in (("1%", 0.99), ("0.1%", 0.999)):
             threshold = r["thresholds"][label]
@@ -96,12 +98,12 @@ def validate(metadata, predictions, dataset, model, split, mode, seed):
             for cls, metric in ((0, "fpr@"), (1, "tpr@")):
                 mask = y == cls
                 week_index = ew[mask].astype(int)
-                total = np.bincount(week_index, minlength=65)[lo:]
+                total = np.bincount(week_index, minlength=hi + 1)[lo:]
                 require(np.all(total > 0), "missing class in evaluation week")
                 rounded = np.float32(threshold)
                 selected = scores["eval"][mask]
-                lower = np.bincount(week_index, selected > rounded, minlength=65)[lo:] / total
-                upper = np.bincount(week_index, selected >= rounded, minlength=65)[lo:] / total
+                lower = np.bincount(week_index, selected > rounded, minlength=hi + 1)[lo:] / total
+                upper = np.bincount(week_index, selected >= rounded, minlength=hi + 1)[lo:] / total
                 values = np.array([w[metric + label] for w in weeks])
                 require(np.all((lower - 1e-9 <= values) & (values <= upper + 1e-9)),
                         f"inconsistent weekly {metric}{label}")
@@ -126,8 +128,15 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--inventory", action="store_true", help="fast file-presence check for progress displays")
     ap.add_argument("--tabm-check", action="store_true", help="check the five additional TabM runs separately")
+    ap.add_argument("--second-origin", action="store_true", help="check the 30 additional time-origin runs")
     args = ap.parse_args()
+    if args.second_origin and args.tabm_check:
+        ap.error("choose one additional experiment")
     runs = list(plan())
+    if args.second_origin:
+        runs = [("second_origin", "Win64", model, split, mode, seed)
+                for model, splits in (("lgbm", ("origin2",)), ("xgb", ("origin1", "origin2")))
+                for split in splits for mode in ("matched_random", "matched_temporal") for seed in range(5)]
     if args.tabm_check:
         runs = [("tabm_member_batches", "Win64", "tabm", "longgap", "temporal", s) for s in range(5)]
     missing, incomplete = [], []
@@ -143,6 +152,8 @@ def main():
             require(path.stat().st_size and pred.stat().st_size, "empty result file")
             if not args.inventory:
                 r = validate(path, pred, ds, model, split, mode, seed)
+                if tag == "second_origin" and model == "xgb":
+                    require(r["params"].get("device") == "cuda", "XGBoost comparison requires CUDA on both dates")
                 if tag == "ablation_nocat":
                     require(r["params"].get("use_categorical") is False, "incorrect categorical ablation")
                 if tag == "tabm_member_batches":

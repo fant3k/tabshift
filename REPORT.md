@@ -187,7 +187,22 @@ Win64 long-gap results below use identical training rows and five seeds per mode
 
 The sign holds for all five seeds for each model. Cai and Ye discuss the role of newer training examples under random splits. Our matched comparison removes that source of variation. [Cai and Ye, ICML 2025](https://proceedings.mlr.press/v267/cai25j.html) LightGBM has lower mean future log-loss in both columns. In the ordinary hold-out, random selection also changes the training rows and admits newer files. There, the LightGBM difference reverses sign (−0.0019), illustrating why the matched control matters.
 
-### 5.7 Ablation: categorical handling in LightGBM
+### 5.7 Matched validation at two training dates
+
+The follow-up repeats the matched validation comparison on Win64 with two training dates. Each origin uses eight weeks of history, two weeks for temporal validation, two for calibration and twenty for evaluation. The random and temporal arms within each origin use the same 60,000 training files. The random arm validates on the 20,000 files withheld from the fit weeks. The temporal arm validates on the next 20,000 files. Both arms use 25 Optuna trials and five final training seeds.
+
+| Training origin | Fit history | Temporal validation | Calibration | Evaluation |
+|---|---|---|---|---|
+| 24 Sep 2023 | Weeks 1–8 | 9–10 | 11–12 | 13–32 |
+| 5 May 2024 | Weeks 33–40 | 41–42 | 43–44 | 45–64 |
+
+LightGBM reuses its original archived predictions at the first origin because fit, selection and calibration are identical. XGBoost is retrained on CUDA at both origins. The original XGBoost comparison above used CPU, so the new two-date comparison keeps the backend fixed across dates.
+
+The primary measure is random-minus-temporal test log-loss, averaged equally across weeks and seeds. Positive differences favour temporal validation. Intervals resample four-week blocks of paired differences after averaging the five seeds. They describe uncertainty within each evaluation window. Detection at the 0.1% calibration target and realised false alarms at the 1% target are secondary outcomes.
+
+The two evaluation windows contain disjoint files. The second window was part of the original study’s longer evaluation horizon, and both windows come from one benchmark. The comparison tests sensitivity to the training date within EMBER2024.
+
+### 5.8 Ablation: categorical handling in LightGBM
 
 In the long-gap comparison the estimated difference in challenge detection (numeric minus native) is −2.0 percentage points [−3.3, −0.8]. On the official split the estimate is −0.5 [−2.4, +1.5]. The intervals resample files after averaging five native runs and three numeric runs.
 

@@ -39,14 +39,10 @@ import polars as pl
 from sklearn.metrics import roc_auc_score
 
 from audit import INVALID_RESULT, VAL_SUFFIX, validate
+from protocols import SPLITS
 
 ROOT = Path(os.environ.get("TABSHIFT_ROOT", "/data/tabshift"))
 CATEGORICAL = [2, 3, 4, 5, 6, 701, 702]  # as in thrember.train_model
-SPLITS = {  # 1-based inclusive week ranges
-    "official": {"fit": (1, 44), "val": (45, 48), "calib": (49, 52), "eval": (53, 64)},
-    "official_tune": {"fit": (23, 44), "val": (45, 48), "calib": (49, 52), "eval": (53, 64)},
-    "longgap": {"fit": (1, 8), "val": (9, 10), "calib": (11, 12), "eval": (13, 64)},
-}
 TARGET_FPR = {"1%": 1e-2, "0.1%": 1e-3}
 THREADS = 0  # 0 = library default; set by --threads
 
@@ -279,7 +275,7 @@ def evaluate(predict, data: Data, split: dict) -> tuple[dict, dict]:
 
     # Evasive malware of the same file type, first seen after the thresholds were fixed.
     s_ch = predict(data.challenge)
-    own = (data.challenge_type == data.dataset) & (data.challenge_week >= lo)
+    own = (data.challenge_type == data.dataset) & (data.challenge_week >= lo) & (data.challenge_week <= hi)
     out["challenge"] = {"n": int(own.sum()), **{f"tpr@{k}": float((s_ch[own] >= t).mean()) if own.any() else None
                                                 for k, t in thr.items()}}
     preds = {"calib_score": sc.astype(np.float32), "calib_y": yc.astype(np.int8),
