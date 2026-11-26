@@ -5,10 +5,10 @@
 We evaluated five tabular classifiers on six file formats in EMBER2024. The main experiment fits on eight weeks, uses four more for model selection and threshold calibration, then follows the frozen detector for 52 weeks. The completed study includes 176 primary runs and five additional TabM sensitivity runs.
 
 * **Alert volume changed while ranking remained strong.** On Win64, LightGBM flagged 1.81% of benign files in the first eight evaluation weeks and 3.31% in the last eight. AUC moved from 0.9985 to 0.9958.
-* **Time-aware validation helped select hyperparameters.** With identical training rows, the settings selected by random validation increased future log-loss by 0.00295 for LightGBM and 0.00371 for XGBoost. LightGBM ranked first in this two-model comparison under both selection methods.
+* **The effect of validation depended on the model and training date.** On two disjoint 20-week evaluation windows, temporal validation gave LightGBM lower future log-loss at both dates. XGBoost favoured temporal validation at the first date and random validation at the second. Both arms used the same training files within each date. [Two-date comparison](#57-matched-validation-at-two-training-dates)
 * **Model rankings depended on the evaluation cohort.** On the 607 .NET challenge files, CatBoost detected 51.5%, TabM 42.0% and XGBoost 26.5% at thresholds calibrated to 1% false positives. Their realised weekly false-positive rates were 4.8%, 4.8% and 5.2%. On the Win64 challenge, XGBoost led CatBoost by 3.5 percentage points at the same nominal operating point.
 
-The complete tables include sample counts, realised false-positive rates and paired intervals. [Experiment tables](results/report/results.md)
+The complete tables include sample counts, realised false-positive rates and paired intervals. On Win64 LightGBM, resampling the 10,000 benign calibration files at the strict threshold gave a realised FPR range of 0.22–0.43% and a detection range of 86.90–90.90% across the central 95% of draws of the five-seed mean. [Calibration sensitivity](ERROR_ANALYSIS.md#how-sensitive-is-the-frozen-threshold) · [Experiment tables](results/report/results.md)
 
 ## 1. Question
 

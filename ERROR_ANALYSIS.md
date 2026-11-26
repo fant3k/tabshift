@@ -1,5 +1,7 @@
 # Where the detectors made mistakes
 
+With identical training rows, temporal validation produced lower future log-loss for LightGBM at both training dates. XGBoost favoured temporal validation at the first date and random validation at the second. Each comparison used five seeds and a 20-week evaluation window. [Two-date results](REPORT.md#57-matched-validation-at-two-training-dates)
+
 ## The cost of a frozen threshold
 
 Each model learned from weeks 1–8 of Win64 and set its own alert threshold on the benign files of weeks 11–12, targeting a 1% false-positive rate. The table compares the first eight and last eight weeks of evaluation. Each cell is the average weekly rate over five seeds, scaled to a common denominator.
@@ -27,6 +29,17 @@ Updating the threshold traded about **171 fewer false alerts per 10,000 benign f
 
 This policy was specified after inspecting drift on this benchmark. The delay bounds the age of the files used for calibration. The release does not provide the date each individual label became available, so the replay assumes older benign labels could be used after that delay. An independent period with timestamped label availability is needed to test deployment performance. [Replay code](analysis/threshold_replay.py) · [All 215 seed-week records](results/report/threshold_replay.csv)
 
+## How sensitive is the frozen threshold?
+
+The strict 0.1% calibration target on Win64 depends on about ten of 10,000 benign files. We resampled these 10,000 files with replacement 2,000 times, using the same file indices across the five LightGBM seeds. In each draw we reset the thresholds, scored the original 52 future weeks, averaged the weekly rates for each seed and then averaged the seeds. The ranges are the central 95% of those paired means.
+
+| Calibration FPR target | Observed future FPR | Calibration-only range | Observed future detection | Calibration-only range |
+|---|---:|---:|---:|---:|
+| 1% | 2.68% | 2.28–3.12% | 97.37% | 97.00–97.68% |
+| 0.1% | 0.30% | 0.22–0.43% | 89.03% | 86.90–90.90% |
+
+These ranges measure sensitivity to file sampling within the two observed calibration weeks. The calculation treats those files as exchangeable and holds the trained models and future files fixed. Temporal shifts, correlated files within campaigns, and model selection introduce other sources of uncertainty. [All five seeds and their paired mean](results/report/calibration_sensitivity.csv) · [Calculation](analysis/calibration.py)
+
 ## Checks that changed the interpretation
 
 | Finding | Consequence for the results |
@@ -41,8 +54,8 @@ The Win64 metadata checks can be repeated with `python analysis/check_index.py /
 
 ## What the evidence supports
 
-The matched validation experiment isolates training-row composition for two models on one time split. The selected configuration includes hyperparameters and the early-stopping iteration. Both methods kept LightGBM ahead by mean future log-loss. The six formats share a benchmark, and the five seeds share the same future weeks. A second time origin with the same training volume would provide a stronger test of generalisation.
+The matched validation experiment holds training rows fixed within each date. Each validation sample influenced both hyperparameter selection and the stopping iteration. For XGBoost the direction changed on the second date at the same training volume and on the same GPU backend. Both windows belong to EMBER2024, and the five seeds share the same future files. A separately collected period would test generalisation beyond this benchmark.
 
 Every model had the same number of tuning trials on Win64. Trial runtime and search spaces differ. Reusing those settings on the other file types measures transfer from Win64. Format-specific tuning could change their ranking.
 
-The weekly intervals resample blocks of four weeks after averaging seeds. Challenge intervals resample individual files, so shared campaigns can make them too narrow. The reported pairwise intervals are exploratory and unadjusted for the number of comparisons. A reviewer can inspect every training-run metric in the repository. Full prediction-level replication requires the local archives or a new training run. [Full report](REPORT.md) · [Paired differences](results/report/results.md)
+The weekly intervals resample blocks of four weeks after averaging seeds. Challenge intervals resample individual files, so shared campaigns can make them too narrow. The reported pairwise intervals are exploratory and unadjusted for the number of comparisons. The repository includes all training-run metrics and individual predictions for the five long-gap Win64 LightGBM seeds. Prediction-level replication for the other runs requires the study archives or retraining. [CPU verification instructions](README.md#check-the-numbers-on-a-laptop) · [Paired differences](results/report/results.md)

@@ -10,7 +10,7 @@
 
 | Question | Evidence |
 |---|---|
-| Does temporal validation select better settings? | With identical training rows, random selection increased future log-loss by **0.00295** for LightGBM and **0.00371** for XGBoost. The direction held in every paired seed. LightGBM ranked first under both selection rules. |
+| What happened at the first training date? | Over the original 52-week horizon, with identical training rows, random selection increased future log-loss by **0.00295** for LightGBM and **0.00371** for XGBoost. The direction held in every paired seed. LightGBM ranked first under both selection rules. |
 | Does the validation result hold on a second date? | Temporal validation still improved future log-loss for LightGBM (+0.00108 random minus temporal). XGBoost reversed direction (−0.00275). Both dates use nonoverlapping 20-week evaluation windows. [Two-date results](REPORT.md#57-matched-validation-at-two-training-dates) |
 | Can updating the threshold recover the alert budget? | In an exploratory 43-week replay, updating LightGBM’s threshold with older benign scores reduced false alarms from **288 to 117** per 10,000 benign files. Misses rose from **287 to 566** per 10,000 malicious files. |
 | Does the same model win across cohorts? | Among 607 .NET challenge files, CatBoost detected **51.5%** and XGBoost **26.5%**. Their realised future false-positive rates were **4.8%** and **5.2%**. On the 756-file Win64 challenge cohort, XGBoost led CatBoost by **3.5 percentage points**. |
@@ -25,6 +25,15 @@ python3 analysis/review.py
 
 The output includes early and late false alarms and misses for all five models, paired validation differences and the threshold replay. Each replay row contains both class denominators and the history weeks used to update the threshold. [Published weekly counts](results/report/threshold_replay.csv)
 
+To verify the counts directly from individual predictions, install NumPy in your Python environment and run:
+
+```bash
+python -m pip install 'numpy>=2,<3'
+python analysis/check_demo.py
+```
+
+The clone includes five compressed Win64 LightGBM prediction archives (about 9 MiB). This CPU check verifies their SHA-256 checksums, recomputes the AUCs, and regenerates the 215-row replay and the calibration sensitivity table. It also checks the two-date comparison against the published weekly records. The archives contain predicted scores and derived EMBER2024 labels and cohort indices. The dataset is by Joyce et al. and is distributed under Apache 2.0. [Prediction archives and checksums](results/final/Win64/preds/) · [Dataset license](results/final/Win64/EMBER2024-LICENSE.txt)
+
 ## Experiment design
 
 The study uses **64 weekly batches and six file formats**. We compare five models across two families of methods. The tree ensembles are LightGBM, XGBoost and CatBoost. The neural models are MLP and TabM. The 176 primary runs include the validation controls and a LightGBM ablation. Five further runs test two TabM training settings together.
@@ -36,7 +45,7 @@ The study uses **64 weekly batches and six file formats**. We compare five model
 
 Model selection used the same trial count per model on Win64. Five seeds cover the main Win64 configurations, and three cover each additional format. The report gives realised false-positive rates, paired differences, and uncertainty over weeks or challenge files. Labels are retrospective. Tuning on the other formats and evaluation on an independent collection period remain open.
 
-## Run the full study
+## Train the original 181 runs
 
 ```bash
 ./reproduce.sh

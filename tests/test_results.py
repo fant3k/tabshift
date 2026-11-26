@@ -103,6 +103,32 @@ class RunChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "inconsistent weekly"):
             self.validate()
 
+    def test_auc_recomputed_from_scores(self):
+        self.run_local()
+        original = self.metrics.read_text()
+        for field in ("calib_auc", "eval_auc", "weekly AUC"):
+            with self.subTest(field=field):
+                record = json.loads(original)
+                if field == "weekly AUC":
+                    for week in record["weeks"]:
+                        week["auc"] = 0.5
+                    record["mean_auc"] = 0.5
+                else:
+                    record[field] = 0.5
+                self.metrics.write_text(json.dumps(record))
+                with self.assertRaisesRegex(ValueError, field):
+                    self.validate()
+
+    def test_auc_precision_and_ties(self):
+        labels = np.array([0, 0, 1])
+        scores = np.array([0.1, 0.8, 0.8], dtype=np.float32)
+        audit.check_auc(labels, scores, 0.75, "auc", rounded=False)
+        with self.assertRaisesRegex(ValueError, "auc"):
+            audit.check_auc(labels, scores, 1.0, "auc", rounded=False)
+        audit.check_auc(labels, scores, 1.0, "auc", rounded=True)
+        with self.assertRaisesRegex(ValueError, "auc"):
+            audit.check_auc(labels, scores, 0.4, "auc", rounded=True)
+
     def test_old_false_success(self):
         for tag, dataset, model, split, mode, seed in audit.plan():
             folder = self.root / "results" / tag / dataset

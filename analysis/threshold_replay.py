@@ -30,12 +30,9 @@ def replay(weeks, labels, scores, frozen):
                int((p[benign] >= threshold).sum()), int((p[malicious] < threshold).sum()))
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("data_root", type=Path)
-    args = parser.parse_args()
-    root = args.data_root / "results/final/Win64"
-    out = csv.writer(sys.stdout, lineterminator="\n")
+def write_replay(data_root, stream):
+    root = data_root / "results/final/Win64"
+    out = csv.writer(stream, lineterminator="\n")
     out.writerow(("seed", "week", "history_first", "history_last", "history_benign",
                   "benign", "malicious", "frozen_fp", "frozen_fn", "updated_fp", "updated_fn"))
     for seed in range(5):
@@ -48,4 +45,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("data_root", type=Path)
+    write_replay(parser.parse_args().data_root, sys.stdout)

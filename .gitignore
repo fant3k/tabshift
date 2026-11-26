@@ -4,6 +4,10 @@ __pycache__/
 *.pyc
 logs/
 results/**/preds/
+!results/final/Win64/preds/
+results/final/Win64/preds/*
+!results/final/Win64/preds/lgbm_longgap_s[0-4].npz
+!results/final/Win64/preds/SHA256SUMS
 results/**/*.lock
 results/tuning/*.db
 results/report_*/

@@ -9,9 +9,7 @@ pefile==2024.8.26
 polars==2.1.0
 pyarrow==26.0.1
 scikit-learn==1.9.1
-signify==0.7.1  # thrember does not import with newer signify releases
+-r requirements-extractor.txt
 tabm==0.0.3
 torch==2.15.0
 xgboost==3.4.1
-# thrember (EMBER2024 feature extractor) is installed from its repository by reproduce.sh,
-# pinned to commit 0ef753e81d98bf209f71b03cd331dfc190b5b54d.

@@ -48,6 +48,21 @@ def rate(value):
     require(isinstance(value, (int, float)) and 0 <= value <= 1, "invalid rate or probability")
 
 
+def check_auc(labels, scores, reported, name, rounded):
+    """Use the binary AUC pair-count identity; equal scores receive half credit."""
+    negative = np.sort(scores[labels == 0])
+    positive = np.sort(scores[labels == 1])
+    require(negative.size and positive.size, f"missing class in {name}")
+    pairs = negative.size * positive.size
+    lower = np.searchsorted(negative, positive, side="left").sum(dtype=np.int64) / pairs
+    upper = np.searchsorted(negative, positive, side="right").sum(dtype=np.int64) / pairs
+    if not rounded:
+        lower = upper = (lower + upper) / 2
+    # Float64 predictions archived as float32 can merge opposite-class scores.
+    # Only their ordering within the tied group is unrecoverable.
+    require(lower - 1e-12 <= reported <= upper + 1e-12, f"inconsistent {name}")
+
+
 def validate(metadata, predictions, dataset, model, split, mode, seed):
     """Accept existing-format results and cross-check metadata against persisted arrays."""
     r = json.loads(metadata.read_text())
@@ -86,6 +101,14 @@ def validate(metadata, predictions, dataset, model, split, mode, seed):
         counts = np.bincount(ew.astype(int), minlength=hi + 1)[lo:]
         require(np.array_equal(counts, [w["n"] for w in weeks]) and np.all(counts > 0),
                 "incorrect weekly row counts")
+        high_precision_model = model in ("lgbm", "catboost")
+        eval_rounded = high_precision_model and scores["eval"].dtype.itemsize == 4
+        check_auc(yc, scores["calib"], r["calib_auc"], "calib_auc",
+                  high_precision_model and scores["calib"].dtype.itemsize == 4)
+        check_auc(y, scores["eval"], r["eval_auc"], "eval_auc", eval_rounded)
+        for row in weeks:
+            mask = ew == row["week"]
+            check_auc(y[mask], scores["eval"][mask], row["auc"], f"weekly AUC {row['week']}", eval_rounded)
         require(cw.shape == ct.shape == scores["challenge"].shape and cw.dtype.kind in "iu"
                 and ct.dtype.kind == "U" and np.all((cw >= 0) & (cw <= 64)), "invalid challenge index")
         own = (ct == dataset) & (cw >= lo) & (cw <= hi)
