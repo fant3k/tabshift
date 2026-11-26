@@ -107,13 +107,17 @@ def fit_lgbm(fit, val, seed, p):
     return (lambda X: model.predict(X, num_iteration=model.best_iteration)), {"best_iteration": model.best_iteration}
 
 
-def fit_xgb(fit, val, seed, p):
-    import xgboost as xgb
+def xgb_parameters(seed, p):
     # max_cached_hist_node bounds the histogram cache (deep trees on 2,568 features otherwise ask
     # for 8 GB while another GPU job is running); histograms beyond it are rebuilt, not reused.
-    params = {"objective": "binary:logistic", "tree_method": "hist", "device": "cuda", "eta": 0.1,
+    return {"objective": "binary:logistic", "tree_method": "hist", "device": "cuda", "eta": 0.1,
               "max_depth": 8, "subsample": 0.9, "colsample_bytree": 0.9, "lambda": 1.0,
               "max_cached_hist_node": 128, "eval_metric": "logloss", "seed": seed, "nthread": THREADS or None, **p}
+
+
+def fit_xgb(fit, val, seed, p):
+    import xgboost as xgb
+    params = xgb_parameters(seed, p)
     rounds = params.pop("num_iterations", 3000)
     dtrain = xgb.QuantileDMatrix(fit[0], fit[1], nthread=THREADS or None)
     dval = xgb.QuantileDMatrix(val[0], val[1], ref=dtrain, nthread=THREADS or None)

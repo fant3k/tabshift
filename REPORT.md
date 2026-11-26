@@ -2,7 +2,7 @@
 
 ## Summary
 
-We evaluated five tabular classifiers on six file formats in EMBER2024. The main experiment fits on eight weeks, uses four more for model selection and threshold calibration, then follows the frozen detector for 52 weeks. The completed study includes 176 primary runs and five additional TabM sensitivity runs.
+We evaluated five tabular classifiers on six file formats in EMBER2024. The main experiment fits on eight weeks, uses four more for model selection and threshold calibration, then follows the frozen detector for 52 weeks. The original study includes 176 primary runs and five TabM sensitivity runs. The two-date comparison adds 30 runs. A subsequent XGBoost experiment crosses the finalists' tree counts using 20 refits.
 
 * **Alert volume changed while ranking remained strong.** On Win64, LightGBM flagged 1.81% of benign files in the first eight evaluation weeks and 3.31% in the last eight. AUC moved from 0.9985 to 0.9958.
 * **The effect of validation depended on the model and training date.** On two disjoint 20-week evaluation windows, temporal validation gave LightGBM lower future log-loss at both dates. XGBoost favoured temporal validation at the first date and random validation at the second. Both arms used the same training files within each date. [Two-date comparison](#57-matched-validation-at-two-training-dates)
@@ -80,7 +80,7 @@ was trained on, and only if first seen after the calib weeks.
 | model | family | implementation |
 |---|---|---|
 | LightGBM | gradient-boosted trees | `lightgbm` 4.7, CPU, native categorical handling of the 7 columns the benchmark marks categorical |
-| XGBoost | gradient-boosted trees | `xgboost` 3.4, `hist` on GPU for the main runs and CPU in both matched-validation arms |
+| XGBoost | gradient-boosted trees | `xgboost` 3.4, `hist` on GPU for the main runs, CPU for the original 52-week matched control, GPU for both 20-week windows |
 | CatBoost | gradient-boosted (oblivious) trees | `catboost` 1.2, GPU |
 | MLP | neural network | PyTorch, ReLU blocks with dropout |
 | TabM | neural network, parameter-efficient ensemble of 32 MLPs | `tabm` 0.0.3 |
@@ -219,6 +219,28 @@ The table can be regenerated from 800 released seed-week aggregates using `pytho
 
 In the long-gap comparison the estimated difference in challenge detection (numeric minus native) is −2.0 percentage points [−3.3, −0.8]. On the official split the estimate is −0.5 [−2.4, +1.5]. The intervals resample files after averaging five native runs and three numeric runs.
 
+### 5.8 XGBoost with controlled tree counts
+
+Validation selected a configuration and a stopping iteration together. To separate their contributions for these finalists, we refit each date's two configurations with the same fit rows and five seeds. For each fit we scored three checkpoints on the same 20 future weeks. We used the temporal finalist's selected tree count for that seed, the random finalist's count, and a common reference of 1,000 trees. All counts were fixed before these refits. This retrospective comparison uses the evaluation windows already examined in section 5.7.
+
+| Origin | XGBoost configuration | Temporal count | Random count | 1,000 trees |
+|---|---|---:|---:|---:|
+| 1 | temporal | 0.06987 | 0.07081 | 0.07093 |
+| 1 | random | 0.07958 | 0.07260 | 0.07249 |
+| 2 | temporal | 0.07334 | 0.07889 | 0.07614 |
+| 2 | random | 0.07056 | 0.07060 | 0.06963 |
+
+| Origin | Original diagonal Δ | Configuration contribution | Tree-count contribution | Δ at 1,000 trees |
+|---|---:|---:|---:|---:|
+| 1 | +0.00272 | +0.00575 | -0.00302 | +0.00156 |
+| 2 | -0.00275 | -0.00554 | +0.00279 | -0.00651 |
+
+The first table gives mean weekly log-loss. The second breaks the diagonal difference (random configuration and count minus temporal configuration and count) into two terms. The configuration term averages the configuration difference at each of the two selected counts. The count term averages the count difference within each configuration. The terms add to the observed diagonal difference before rounding. The fixed-count column compares both configurations at exactly 1,000 trees.
+
+At exactly 1,000 trees, the temporal configuration won at the first origin (+0.00156 random minus temporal log-loss) and the random configuration won at the second (−0.00651). All five paired seeds agreed on the direction within each date. The configuration advantage also kept its direction at either finalist's selected count within each date. The two tree counts partly offset the configuration contribution at both dates. Across the 400 original configuration/count seed-weeks, the largest absolute discrepancy from the archived weekly loss was below 0.00000002.
+
+These calculations hold the finalists fixed. Repeating the entire hyperparameter search with different hold-outs or testing another collection period could give different results. [Weekly losses](results/report/xgb_tree_counts.csv) · [Training and table calculation](analysis/xgb_tree_counts.py)
+
 ## 6. Mistakes found along the way
 
 The separate error analysis gives false alerts and misses at the same operating point. It also replays a delayed weekly threshold update on 43 future weeks. [Error analysis](ERROR_ANALYSIS.md)
@@ -243,7 +265,9 @@ The separate error analysis gives false alerts and misses at the same operating 
 
 ## 8. Reproducing
 
-All 181 EMBER prediction archives passed the audit on Ubuntu and again after transfer to macOS. The results tables regenerated byte-for-byte from the Mac copy. Offline regression tests cover result integrity, resumption and queue failures. The portfolio release adds tests for the threshold replay. The training runs used a resumed Ubuntu environment. A complete run of the release script starting on a fresh Linux installation remains unverified. The separate higgs-small check uses the original TabM split and experiment files. [Reproduction instructions](README.md)
+We audited all 211 original and two-date prediction archives on macOS. The audit checks weekly, pooled evaluation and calibration ROC AUC against saved scores and labels. For models whose original float64 scores were archived as float32, it accounts for the possible ordering of opposite-class scores tied by rounding. Validation AUC has a range check because these archives omit validation predictions.
+
+Five Win64 LightGBM prediction archives are public. The CPU demo verifies their checksums and rebuilds the threshold replay and calibration sensitivity tables. CI also checks installation, a small LightGBM training run and resumption on clean Ubuntu 24.04. The full original training used a resumed Ubuntu environment. A complete GPU study on a fresh Linux installation remains unverified. [Reproduction instructions](README.md)
 
 ## References
 

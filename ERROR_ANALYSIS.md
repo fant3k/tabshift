@@ -45,7 +45,7 @@ These ranges measure sensitivity to file sampling within the two observed calibr
 | Finding | Consequence for the results |
 |---|---|
 | An early Win64 comparison scored the challenge set across file types. | Restricting to Win64 files first seen after calibration left 756 files in the long-gap comparison. The original mixed-format ranking was discarded. |
-| Random validation in the ordinary setup also changes the training files. | LightGBM’s random-minus-temporal log-loss difference changed from −0.0019 to +0.00295 when the two modes used identical training rows. Both matched XGBoost arms use CPU training. |
+| Random validation in the ordinary setup also changes the training files. | LightGBM’s random-minus-temporal log-loss difference changed from −0.0019 to +0.00295 when the two modes used identical training rows. Both matched XGBoost arms in the original 52-week comparison used CPU training. Both dates in the follow-up used CUDA. |
 | Six benign Win64 test files have a UTC first-submission date one day before the start of their assigned dataset week. | The release’s week assignments were retained. All six stay inside the evaluation period under both splits. The discrepancy affects weekly attribution. |
 | A 0.1% calibration target is poorly resolved on small cohorts. | With 500 benign ELF calibration files, even one false alarm represents 0.2 percentage points. Tables omit the strict operating point for ELF, APK and PDF. |
 | One Win64 family contributes 5,557 of 260,000 malicious evaluation files. | Removing it moves TabM above XGBoost and CatBoost at the strict threshold. It was selected after examining model disagreements, so this is a sensitivity check on this cohort. |
@@ -55,6 +55,8 @@ The Win64 metadata checks can be repeated with `python analysis/check_index.py /
 ## What the evidence supports
 
 The matched validation experiment holds training rows fixed within each date. Each validation sample influenced both hyperparameter selection and the stopping iteration. For XGBoost the direction changed on the second date at the same training volume and on the same GPU backend. Both windows belong to EMBER2024, and the five seeds share the same future files. A separately collected period would test generalisation beyond this benchmark.
+
+For the two XGBoost finalists at each date, the direction also changed with the tree count fixed at 1,000. It persisted when both configurations used the temporal finalist's count and when both used the random finalist's count. The chosen configurations therefore account for a date-dependent difference even after controlling for ensemble size. Which individual hyperparameters or changes in the file population explain it remains open. [Crossed tree counts](REPORT.md#58-xgboost-with-controlled-tree-counts)
 
 Every model had the same number of tuning trials on Win64. Trial runtime and search spaces differ. Reusing those settings on the other file types measures transfer from Win64. Format-specific tuning could change their ranking.
 

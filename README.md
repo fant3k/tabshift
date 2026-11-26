@@ -12,6 +12,7 @@
 |---|---|
 | What happened at the first training date? | Over the original 52-week horizon, with identical training rows, random selection increased future log-loss by **0.00295** for LightGBM and **0.00371** for XGBoost. The direction held in every paired seed. LightGBM ranked first under both selection rules. |
 | Does the validation result hold on a second date? | Temporal validation still improved future log-loss for LightGBM (+0.00108 random minus temporal). XGBoost reversed direction (−0.00275). Both dates use nonoverlapping 20-week evaluation windows. [Two-date results](REPORT.md#57-matched-validation-at-two-training-dates) |
+| Does the XGBoost reversal persist at the same tree count? | At exactly 1,000 trees, the temporal configuration won on the first date (+0.00156 random minus temporal log-loss), and the random configuration won on the second (−0.00651). All five seed pairs agreed within each date. [Controlled comparison](REPORT.md#58-xgboost-with-controlled-tree-counts) |
 | Can updating the threshold recover the alert budget? | In an exploratory 43-week replay, updating LightGBM’s threshold with older benign scores reduced false alarms from **288 to 117** per 10,000 benign files. Misses rose from **287 to 566** per 10,000 malicious files. |
 | Does the same model win across cohorts? | Among 607 .NET challenge files, CatBoost detected **51.5%** and XGBoost **26.5%**. Their realised future false-positive rates were **4.8%** and **5.2%**. On the 756-file Win64 challenge cohort, XGBoost led CatBoost by **3.5 percentage points**. |
 
@@ -25,7 +26,7 @@ python3 analysis/review.py
 
 The output includes early and late false alarms and misses for all five models, paired validation differences and the threshold replay. Each replay row contains both class denominators and the history weeks used to update the threshold. [Published weekly counts](results/report/threshold_replay.csv)
 
-To verify the counts directly from individual predictions, install NumPy in your Python environment and run:
+The following commands verify the counts directly from individual predictions.
 
 ```bash
 python -m pip install 'numpy>=2,<3'
@@ -53,6 +54,8 @@ Model selection used the same trial count per model on Win64. Five seeds cover t
 
 The training machine ran Ubuntu with an RTX 3060 (12 GB), 32 GB RAM and 12 CPU threads. Allow about 70 GB disk space. Set `TABSHIFT_ROOT` to an absolute data directory, or use the default `work/` alongside the code. The script downloads the features, prepares the six formats, runs the queues and verifies the saved predictions. All 181 archived runs passed those checks. The release script still needs a complete training run on a fresh Linux installation.
 
+CI installs the pinned feature extractor on a clean Ubuntu 24.04 runner, trains a real LightGBM model on a small synthetic cohort, validates its prediction archive, and checks that a second invocation resumes successfully. [Linux smoke test](tests/smoke_lightgbm.py)
+
 With the study dependencies installed, run `python -m unittest discover -s tests -v` for the offline checks. To regenerate the delayed replay from saved predictions, run `python analysis/threshold_replay.py "$TABSHIFT_ROOT"`. To redraw the lead figure, run `python analysis/review.py --figure results/report/win64-alerts.png` with Matplotlib installed.
 
 ### Repeat the two-date comparison
@@ -67,6 +70,8 @@ python analysis/second_origin.py --predictions-root "$TABSHIFT_ROOT" --csv compa
 ```
 
 The two model queues can run concurrently. The export uses the archived first-origin LightGBM runs and 30 additional runs. To recompute the table from the released weekly aggregates, run `python analysis/second_origin.py` with NumPy installed.
+
+The XGBoost tree-count experiment reuses the selected configurations and stopping iterations from those two dates. To regenerate its table from published weekly losses, run `python analysis/xgb_tree_counts.py`. To repeat the 20 CUDA fits with the study environment and data, run `python analysis/xgb_tree_counts.py --train tree_counts.csv`. [Experiment design and results](REPORT.md#58-xgboost-with-controlled-tree-counts)
 
 ## Code and data
 
