@@ -9,14 +9,18 @@ ROOT = Path(__file__).resolve().parents[1]
 MODELS = ("lgbm", "xgb", "catboost", "mlp", "tabm")
 
 
-def runs(model, suffix=""):
-    directory = ROOT / "results/final/Win64"
+def runs(model, suffix="", *, dataset="Win64"):
+    mode = {"": "temporal", "_mrand": "matched_random", "_mtemp": "matched_temporal"}[suffix]
+    directory = ROOT / "results/final" / dataset
     result = []
-    for seed in range(5):
+    for seed in range(5 if dataset == "Win64" else 3):
         path = directory / f"{model}_longgap{suffix}_s{seed}.json"
         run = json.loads(path.read_text())
-        if run["seed"] != seed or run["model"] != model or [w["week"] for w in run["weeks"]] != list(range(13, 65)):
-            raise ValueError(f"Unexpected seed, model or weeks in {path}")
+        identity = tuple(run[k] for k in ("dataset", "model", "split", "val_mode", "seed"))
+        if identity != (dataset, model, "longgap", mode, seed):
+            raise ValueError(f"Incorrect configuration in {path}")
+        if [w["week"] for w in run["weeks"]] != list(range(13, 65)):
+            raise ValueError(f"Unexpected evaluation weeks in {path}")
         result.append(run)
     return result
 

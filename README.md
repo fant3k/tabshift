@@ -6,6 +6,8 @@
 
 [Research report](REPORT.md) · [Error analysis](ERROR_ANALYSIS.md) · [All model comparisons](results/report/results.md)
 
+**How much does the eight-week choice matter?** For Win64, all five models had more false alarms in the last window at every width from 4 to 26 weeks. On PDF files, four of five models had fewer false alarms at eight weeks. [Compare six formats and 23 window widths](ERROR_ANALYSIS.md#does-the-choice-of-eight-weeks-drive-the-result)
+
 ## What the experiments found
 
 | Question | Evidence |
@@ -22,6 +24,7 @@ From the repository root, run the following with Python 3.10 or later. It reads 
 
 ```bash
 python3 analysis/review.py
+python3 analysis/window_check.py --check
 ```
 
 The output includes early and late false alarms and misses for all five models, paired validation differences and the threshold replay. Each replay row contains both class denominators and the history weeks used to update the threshold. [Published weekly counts](results/report/threshold_replay.csv)

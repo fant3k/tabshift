@@ -16,6 +16,27 @@ Each model learned from weeks 1–8 of Win64 and set its own alert threshold on 
 
 MLP had the fewest late false alarms and the most late misses. LightGBM exceeded its calibration target in all 52 evaluation weeks after averaging the five seeds. The preferred trade-off depends on the prevalence of malicious files and the cost of each kind of mistake. [Reproduce the table](analysis/review.py)
 
+## Does the choice of eight weeks drive the result?
+
+We compared the first and last *k* weeks for every integer from 4 to 26. The longest setting splits the year in half. At each width the two windows are disjoint. Each cell gives the **change in false alarms per 10,000 benign files** at eight weeks (last minus first), followed by the number of widths at which the change was positive. Each model kept its own threshold calibrated to a 1% false-positive rate.
+
+| Format | LightGBM | XGBoost | CatBoost | MLP | TabM |
+|---|---:|---:|---:|---:|---:|
+| Win64 | +149.9 (23/23) | +148.6 (23/23) | +143.0 (23/23) | +71.9 (23/23) | +98.7 (23/23) |
+| Win32 | +138.2 (20/23) | +136.5 (19/23) | +121.2 (18/23) | +44.6 (16/23) | +60.2 (16/23) |
+| .NET | +402.6 (23/23) | +396.7 (23/23) | +383.1 (23/23) | +308.9 (23/23) | +360.9 (23/23) |
+| APK | +256.0 (22/23) | +235.4 (20/23) | +262.7 (23/23) | +330.2 (23/23) | +278.1 (23/23) |
+| ELF | +1730.0 (23/23) | +1621.7 (23/23) | +1570.0 (23/23) | +1553.3 (23/23) | +1805.0 (23/23) |
+| PDF | -90.8 (0/23) | -90.8 (0/23) | -38.3 (3/23) | -61.7 (3/23) | +2.5 (5/23) |
+
+* **Win64.** All five models had more false alarms late in the year for every width. This also held within every training seed. LightGBM's difference fell from about +150 with eight-week windows to +81 when comparing the two halves of the year.
+* **PDF.** Four of the five models went the other way at eight weeks. TabM's small positive change depended on the window choice. A summary pooled across formats would hide this exception.
+* **Win32.** All five models had positive differences at eight weeks, but changing the width reversed the sign at least once for each model.
+
+We give each week the same weight within a seed, then average the paired changes across five seeds for Win64 and three elsewhere. The 100 runs share one benchmark and the widths reuse weeks. These are exploratory sensitivity checks. The counts in parentheses measure consistency across choices of window, with no claim of statistical significance or steady week-by-week growth. The ELF cohort has only 500 benign calibration files. The 1% target there depends on roughly five files.
+
+Run `python3 analysis/window_check.py --check --csv windows.csv` to verify the table and export all 690 comparisons with the early and late rates, paired seed ranges and seed counts. The script reads only the archived weekly records. [Analysis code](analysis/window_check.py)
+
 ## What happens if we update the threshold?
 
 We replayed the five existing LightGBM runs on weeks 22–64. Each week, the updated policy sets the threshold to the 99th percentile of scores from benign files in four earlier weeks. We leave five complete weeks between that history and the decision. For week 22, the calibration history is weeks 13–16. Both policies score exactly the same future files with the same model weights.

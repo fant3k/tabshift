@@ -243,6 +243,8 @@ These calculations hold the finalists fixed. Repeating the entire hyperparameter
 
 ## 6. Mistakes found along the way
 
+The [endpoint sensitivity analysis](ERROR_ANALYSIS.md#does-the-choice-of-eight-weeks-drive-the-result) compares 23 window widths across all six file formats. The direction of the Win64 change held across the full range, while PDF showed a different pattern.
+
 The separate error analysis gives false alerts and misses at the same operating point. It also replays a delayed weekly threshold update on 43 future weeks. [Error analysis](ERROR_ANALYSIS.md)
 
 * **Mixed file types in the evasive set.** A first round scored the Win64 models on all 6,315
