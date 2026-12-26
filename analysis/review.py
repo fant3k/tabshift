@@ -2,6 +2,7 @@
 import argparse
 import csv
 import json
+from math import isclose
 from pathlib import Path
 from statistics import mean
 
@@ -27,6 +28,62 @@ def runs(model, suffix="", *, dataset="Win64"):
 
 def weekly(records, metric):
     return [mean(w[metric] for w in week) for week in zip(*(r["weeks"] for r in records), strict=True)]
+
+
+def read_replay(stream, records):
+    """Validate the published Win64 replay using only the CSV and weekly run records."""
+    reader = csv.DictReader(stream)
+    columns = {"seed", "week", "history_first", "history_last", "history_benign",
+               "benign", "malicious", "frozen_fp", "frozen_fn", "updated_fp", "updated_fn"}
+    headers = reader.fieldnames or []
+    if set(headers) != columns or len(headers) != len(columns):
+        raise ValueError("Unexpected or duplicate replay columns")
+
+    expected = {(run["seed"], week["week"]): week for run in records
+                for week in run["weeks"] if week["week"] >= 22}
+    cohorts = {}
+    rows = []
+    for raw in reader:
+        location = f"Replay line {reader.line_num}"
+        try:
+            row = {key: int(value) for key, value in raw.items()}
+        except (ValueError, TypeError) as error:
+            raise ValueError(f"{location}: expected integer counts") from error
+        week = row["week"]
+        record = expected.pop((row["seed"], week), None)
+        if record is None:
+            raise ValueError(f"{location}: duplicate or unexpected seed-week")
+        if (row["history_first"], row["history_last"]) != (week - 9, week - 6):
+            raise ValueError(f"{location}: incorrect four-week history or label delay")
+
+        benign, malicious = row["benign"], row["malicious"]
+        cohort = (benign, malicious, row["history_benign"])
+        if min(cohort) <= 0:
+            raise ValueError(f"{location}: empty class or history")
+        for policy in ("frozen", "updated"):
+            if not (0 <= row[policy + "_fp"] <= benign and 0 <= row[policy + "_fn"] <= malicious):
+                raise ValueError(f"{location}: impossible {policy} count")
+
+        # Compare counts, allowing only floating-point roundoff from the stored rates.
+        expected_fp = benign * record["fpr@1%"]
+        expected_fn = malicious * (1 - record["tpr@1%"])
+        if (benign + malicious != record["n"]
+                or not isclose(row["frozen_fp"], expected_fp, rel_tol=0, abs_tol=1e-6)
+                or not isclose(row["frozen_fn"], expected_fn, rel_tol=0, abs_tol=1e-6)):
+            raise ValueError(f"{location}: class sizes or frozen counts differ from weekly record")
+        if cohorts.setdefault(week, cohort) != cohort:
+            raise ValueError(f"{location}: different population counts across seeds")
+        rows.append(row)
+
+    if expected:
+        raise ValueError("Missing replay seed-week records")
+    # Earlier history predates the CSV. Check overlapping weeks without assuming
+    # a constant number of benign files in each batch.
+    for week, (_, _, actual) in cohorts.items():
+        history = range(week - 9, week - 5)
+        if all(w in cohorts for w in history) and sum(cohorts[w][0] for w in history) != actual:
+            raise ValueError(f"Replay week {week}: inconsistent history count")
+    return rows
 
 
 def figure(records, path):
@@ -84,14 +141,11 @@ def main():
     for model in ("lgbm", "xgb"):
         diff = [a["eval_logloss"]-b["eval_logloss"] for a, b in zip(runs(model, "_mrand"), runs(model, "_mtemp"), strict=True)]
         print(f"{model:9} random minus temporal log-loss {mean(diff):+.5f}, positive in {sum(v>0 for v in diff)}/5 seeds")
-    with (ROOT / "results/report/threshold_replay.csv").open() as f:
-        rows = list(csv.DictReader(f))
-    pairs = [(int(r["seed"]), int(r["week"])) for r in rows]
-    if sorted(pairs) != [(s, w) for s in range(5) for w in range(22, 65)]:
-        raise ValueError("Threshold replay has missing or duplicate seed-week records")
+    with (ROOT / "results/report/threshold_replay.csv").open(newline="") as f:
+        rows = read_replay(f, runs("lgbm"))
     for policy in ("frozen", "updated"):
-        fp = mean(int(r[f"{policy}_fp"])/int(r["benign"]) for r in rows)
-        fn = mean(int(r[f"{policy}_fn"])/int(r["malicious"]) for r in rows)
+        fp = mean(r[f"{policy}_fp"] / r["benign"] for r in rows)
+        fn = mean(r[f"{policy}_fn"] / r["malicious"] for r in rows)
         print(f"{policy:9} replay weeks 22–64: {10000*fp:.0f} false alarms and {10000*fn:.0f} misses per 10,000 of each class")
     if args.figure:
         figure(runs("lgbm"), args.figure)

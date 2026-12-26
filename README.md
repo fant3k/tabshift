@@ -27,9 +27,9 @@ python3 analysis/review.py
 python3 analysis/window_check.py --check
 ```
 
-The output includes early and late false alarms and misses for all five models, paired validation differences and the threshold replay. Each replay row contains both class denominators and the history weeks used to update the threshold. [Published weekly counts](results/report/threshold_replay.csv)
+The output includes early and late false alarms and misses for all five models, paired validation differences and the threshold replay. Before summarizing the [215 replay rows](results/report/threshold_replay.csv), the [review script](analysis/review.py) checks the history dates, both class sizes and the limits on error counts. It cross-checks the frozen counts against the weekly records and verifies that the five seeds use the same cohorts. The [regression tests](tests/test_review_replay.py) deliberately change individual counts and dates to verify these checks.
 
-The following commands verify the counts directly from individual predictions.
+These checks use aggregates. To recompute the updated policy from individual scores, run the archive check below.
 
 ```bash
 python -m pip install 'numpy>=2,<3'
