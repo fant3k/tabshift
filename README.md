@@ -4,7 +4,7 @@
 
 ![Win64 weekly false alarms and ROC AUC for LightGBM, averaged over five seeds. Shaded windows mark the first and last eight weeks.](results/report/win64-alerts.png)
 
-[Research report](REPORT.md) · [Error analysis](ERROR_ANALYSIS.md) · [All model comparisons](results/report/results.md)
+[Weekly chart data (CSV)](results/report/tabshift-win64.csv) · [Research report](REPORT.md) · [Error analysis](ERROR_ANALYSIS.md) · [All model comparisons](results/report/results.md)
 
 **How much does the eight-week choice matter?** For Win64, all five models had more false alarms in the last window at every width from 4 to 26 weeks. On PDF files, four of five models had fewer false alarms at eight weeks. [Compare six formats and 23 window widths](ERROR_ANALYSIS.md#does-the-choice-of-eight-weeks-drive-the-result)
 
@@ -24,10 +24,13 @@ From the repository root, run the following with Python 3.10 or later. It reads 
 
 ```bash
 python3 analysis/review.py
+python3 analysis/win64_csv.py --check
 python3 analysis/window_check.py --check
 ```
 
 The output includes early and late false alarms and misses for all five models, paired validation differences and the threshold replay. Before summarizing the [215 replay rows](results/report/threshold_replay.csv), the [review script](analysis/review.py) checks the history dates, both class sizes and the limits on error counts. It cross-checks the frozen counts against the weekly records and verifies that the five seeds use the same cohorts. The [regression tests](tests/test_review_replay.py) deliberately change individual counts and dates to verify these checks.
+
+The [chart data check](analysis/win64_csv.py) rebuilds the CSV from five Win64 LightGBM runs and compares it byte for byte. Evaluation weeks 1–52 correspond to dataset weeks 13–64. Each row averages the five seeds' false alarms per 10,000 benign files at the frozen 1% calibration target and their ROC AUC. The export rounds these means to six and eight decimal places, respectively. To save a fresh copy, run `python3 analysis/win64_csv.py --csv weekly.csv`. To verify that copy, run `python3 analysis/win64_csv.py --check weekly.csv`.
 
 These checks use aggregates. To recompute the updated policy from individual scores, run the archive check below.
 

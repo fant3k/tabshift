@@ -1,0 +1,2 @@
+# Keep the downloadable CSV byte-identical across checkouts.
+results/report/tabshift-win64.csv -text whitespace=cr-at-eol
